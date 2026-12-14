@@ -48,53 +48,6 @@ void nota_data_value(NotaValue value, NotaRawSymbol rawvalue, NotaType type)
 	}
 }
 
-NotaData *nota_data_alloc(NotaRawData *rawdata, size_t *centences)
-{
-	NOTA_WARNING_NULL(rawdata);
-	NOTA_WARNING_NULL(centences);
-	NOTA_WARNING_IF(*centences >= 0);
-
-	if (rawdata == NULL || centences == NULL || *centences <= 0) {
-		return NULL;
-	}
-
-	NotaData *data = calloc(*centences, sizeof(NotaData));
-
-	NOTA_WARNING_NULL(data);
-
-	if (data == NULL) {
-		return NULL;
-	}
-
-	NOTA_INFO("Data allocated succssesfully");
-
-	for (size_t i = 0; i < *centences; i++) {
-
-		memcpy(data[i].name, rawdata[i].name, NOTA_MAX_SYMBOL_LENGTH - 2);
-		data[i].name[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
-
-		data[i].type = (NotaType)nota_data_type(rawdata[i].type);
-		nota_data_value(data[i].value, rawdata[i].value, data[i].type);
-	}
-
-	return data;
-}
-
-void nota_data_free(NotaData **buffer)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
-
-	if (buffer == NULL || *buffer == NULL) {
-		return;
-	}
-
-	NOTA_INFO("Data freed succssesfully");
-
-	free(*buffer);
-	*buffer = NULL;
-}
-
 void nota_data_write(NotaData *buffer, size_t max_size, NotaRawData *rawdata, size_t *centences)
 {
 	NOTA_WARNING_NULL(buffer);

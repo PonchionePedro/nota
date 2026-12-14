@@ -62,7 +62,7 @@ void nota_initialize(Nota_t *nota, const char *name)
 		NOTA_INFO("Invalid name using default name");
 	}
 
-	nota->_data = NULL;
+	memset(nota->_data, 0, sizeof(nota->_data));
 	nota->_data_count = 0;
 
 	NOTA_INFO("Nota initialized successfully");
@@ -76,10 +76,7 @@ void nota_relese(Nota_t *nota)
 		return;
 	}
 
-	memset(nota->name, 0, sizeof(nota->name));
-
-	nota_data_free(&nota->_data);
-	nota->_data_count = 0;
+	memset(nota, 0, sizeof(*nota));
 
 	NOTA_INFO("Nota relesed successfully");
 }
@@ -104,7 +101,7 @@ void nota_load(Nota_t *nota, const char *path)
 	nota->_data_count = 0;
 
 	NotaRawData *rawdata = nota_raw_data_alloc(file, &nota->_data_count);
-	nota->_data = nota_data_alloc(rawdata, &nota->_data_count);
+	nota_data_write(nota->_data, NOTA_MAX_CENTENCES, rawdata, &nota->_data_count);
 
 	nota_raw_data_free(&rawdata);
 	nota_raw_file_read_free(&buffer);
@@ -157,37 +154,15 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value)
 	if (value_length < 0) {
 		return;
 	}
+	nota->_data[nota->_data_count].type = NOTA_STRING;
 
-	NotaData string = { .type = NOTA_STRING };
+	memcpy(nota->_data[nota->_data_count].name, name, name_length);
+	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
 
-	memcpy(string.name, name, name_length);
-	string.name[name_length + 1] = '\0';
-
-	memcpy(string.value, value, value_length);
-	string.value[value_length + 1] = '\0';
+	memcpy(nota->_data[nota->_data_count].value, value, value_length);
+	nota->_data[nota->_data_count].value[value_length + 1] = '\0';
 
 	nota->_data_count++;
-
-	NotaData *temp;
-
-	if (nota->_data == NULL) {
-		temp = malloc(nota->_data_count * sizeof(NotaData));
-		NOTA_INFO("Data allocated");
-	} else {
-		temp = realloc(nota->_data, nota->_data_count * sizeof(NotaData));
-		NOTA_INFO("New data allocated");
-	}
-
-	NOTA_WARNING_NULL(temp);
-
-	if (temp == NULL) {
-		return;
-	}
-
-	NOTA_INFO("The allocation of data succeed");
-
-	nota->_data = temp;
-	nota->_data[nota->_data_count - 1] = string;
 }
 
 NotaValue *nota_value(Nota_t *nota, const char *name)

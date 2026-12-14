@@ -60,4 +60,6 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value);
  */
 NotaValue *nota_value(Nota_t *nota, const char *name);
 
+NotaValue *nota_value_static(Nota_t *nota, const char *name);
+
 #endif /* NOTA */

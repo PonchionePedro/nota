@@ -64,7 +64,7 @@ typedef struct Nota Nota_t;
 
 struct Nota {
 	char name[NOTA_MAX_ARCHIVE_NAME_LENGTH]; // Name of the file
-	NotaData *_data; // Centences translated.
+	NotaData _data[NOTA_MAX_CENTENCES]; // Centences translated.
 	size_t _data_count; // Count of centences.
 };
 
