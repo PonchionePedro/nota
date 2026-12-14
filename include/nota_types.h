@@ -1,0 +1,71 @@
+#ifndef NOTA_TYPES
+#define NOTA_TYPES
+
+#include <stddef.h>
+
+#include "constants.h"
+
+/**
+ * @brief Buffer that strore the type string representation.
+ */
+typedef char NotaRawType[NOTA_MAX_TYPE_LENGTH];
+
+/**
+ * @brief Buffer to store the user symbols.
+ */
+typedef char NotaRawSymbol[NOTA_MAX_SYMBOL_LENGTH];
+
+/**
+ * @brief Struct that reprecents the pure text of a centence.
+ */
+typedef struct NotaRawData NotaRawData;
+
+struct NotaRawData {
+	NotaRawSymbol name;
+	NotaRawType type;
+	NotaRawSymbol value;
+};
+
+/**
+ * @brief Types of data allowed.
+ */
+typedef enum {
+	NOTA_STRING = 0,
+	NOTA_NULL = -1,
+} NotaType;
+
+/**
+ * @brief Buffer to hold the name value.
+ */
+typedef char NotaName[NOTA_MAX_SYMBOL_LENGTH];
+
+/**
+ * @brief Buffer to holds the value.
+ *
+ * @note This may change in the future to suport more types.
+ */
+typedef char NotaValue[NOTA_MAX_SYMBOL_LENGTH];
+
+/**
+ * @brief Struct that reprecents the name-value pair of a centene and his type.
+ */
+typedef struct NotaData NotaData;
+
+struct NotaData {
+	NotaName name;
+	NotaType type;
+	NotaValue value;
+};
+
+/**
+ * @brief User interface to using nota.
+ */
+typedef struct Nota Nota_t;
+
+struct Nota {
+	char name[NOTA_MAX_ARCHIVE_NAME_LENGTH]; // Name of the file
+	NotaData *_data; // Centences translated.
+	size_t _data_count; // Count of centences.
+};
+
+#endif /* NOTA_TYPES */
