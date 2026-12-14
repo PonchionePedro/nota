@@ -94,3 +94,27 @@ void nota_data_free(NotaData **buffer)
 	free(*buffer);
 	*buffer = NULL;
 }
+
+void nota_data_write(NotaData *buffer, size_t max_size, NotaRawData *rawdata, size_t *centences)
+{
+	NOTA_WARNING_NULL(buffer);
+	NOTA_WARNING_NULL(rawdata);
+	NOTA_WARNING_NULL(centences);
+	NOTA_WARNING_IF(*centences >= 0);
+	NOTA_WARNING_IF(max_size <= *centences);
+
+	if (buffer == NULL || rawdata == NULL || centences == NULL || *centences <= 0 || *centences >= max_size) {
+		return;
+	}
+
+	for (size_t i = 0; i < *centences; i++) {
+
+		memcpy(buffer[i].name, rawdata[i].name, NOTA_MAX_SYMBOL_LENGTH - 2);
+		buffer[i].name[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+
+		buffer[i].type = (NotaType)nota_data_type(rawdata[i].type);
+		nota_data_value(buffer[i].value, rawdata[i].value, buffer[i].type);
+	}
+
+	NOTA_INFO("Data was overwritten successfully");
+}

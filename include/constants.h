@@ -23,4 +23,9 @@
  */
 #define NOTA_MAX_TYPE_LENGTH 9
 
+/**
+ * @brief Max number of cententences of a nuta file.
+ */
+#define NOTA_MAX_CENTENCES 64
+
 #endif /* NOTA_CONSTANT */
