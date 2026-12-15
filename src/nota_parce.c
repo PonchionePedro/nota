@@ -1,9 +1,10 @@
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "constants.h"
+#include "nota_data.h"
 #include "nota_log.h"
 #include "nota_types.h"
 
@@ -120,15 +121,16 @@ bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek
 	return false;
 }
 
-// Raw Data
-
-NotaRawData *nota_raw_data_alloc(const char *file, size_t *centences)
+void nota_parce_file(NotaData *buffer, size_t max_size, const char *file, size_t *centences)
 {
+	NOTA_WARNING_NULL(buffer);
 	NOTA_WARNING_NULL(file);
 	NOTA_WARNING_NULL(centences);
+	NOTA_WARNING_IF(*centences >= 0);
+	NOTA_WARNING_IF(*centences <= max_size);
 
-	if (file == NULL || centences == NULL) {
-		return NULL;
+	if (buffer == NULL || file == NULL || centences == NULL || *centences < 0 || *centences >= max_size) {
+		return;
 	}
 
 	bool next = false;
@@ -138,22 +140,16 @@ NotaRawData *nota_raw_data_alloc(const char *file, size_t *centences)
 	NOTA_WARNING_IF(*centences >= 0);
 
 	if (*centences <= 0) {
-		return NULL;
+		return;
 	}
 
-	NotaRawData *buffer = calloc(*centences, sizeof(NotaRawData));
-
-	NOTA_WARNING_NULL(buffer);
-
-	if (buffer == NULL) {
-		return NULL;
-	}
-
-	NOTA_INFO("RawData allocated succssesfully");
+	NotaRawData temporal_raw_data = { 0 };
 
 	for (size_t i = 0; i < *centences; i++) {
 
-		next = nota_parce_centence((file + seek), &buffer[i], &seek);
+		next = nota_parce_centence((file + seek), &temporal_raw_data, &seek);
+
+		nota_data_write(&buffer[i], &temporal_raw_data);
 
 		if (!next) {
 			break;
@@ -161,20 +157,5 @@ NotaRawData *nota_raw_data_alloc(const char *file, size_t *centences)
 	}
 	NOTA_INFO("End of parsing");
 
-	return buffer;
-}
-
-void nota_raw_data_free(NotaRawData **buffer)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
-
-	if (buffer == NULL || *buffer == NULL) {
-		return;
-	}
-
-	NOTA_INFO("RawData freed succssesfully");
-
-	free(*buffer);
-	*buffer = NULL;
+	return;
 }

@@ -6,13 +6,13 @@
 #include "nota_data.h"
 #include "nota_format.h"
 #include "nota_log.h"
-#include "nota_raw_data.h"
+#include "nota_parce.h"
 #include "nota_raw_file.h"
 #include "nota_types.h"
 
 #include "nota_data.c"
 #include "nota_format.c"
-#include "nota_raw_data.c"
+#include "nota_parce.c"
 #include "nota_raw_file.c"
 
 #define NOTA_PATH_BUFFER_LENGTH 1024
@@ -99,10 +99,8 @@ void nota_load(Nota_t *nota, const char *path)
 
 	nota->_data_count = 0;
 
-	NotaRawData *rawdata = nota_raw_data_alloc(file, &nota->_data_count);
-	nota_data_writes(nota->_data, NOTA_MAX_CENTENCES, rawdata, &nota->_data_count);
+	nota_parce_file(nota->_data, NOTA_MAX_CENTENCES, file, &nota->_data_count);
 
-	nota_raw_data_free(&rawdata);
 	nota_raw_file_read_free(&buffer);
 
 	NOTA_INFO("Nota file loaded successfully");

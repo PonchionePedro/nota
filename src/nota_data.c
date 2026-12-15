@@ -1,6 +1,5 @@
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdlib.h>
 #include <string.h>
 
 #include "constants.h"
@@ -64,23 +63,4 @@ void nota_data_write(NotaData *data, NotaRawData *rawdata)
 	nota_data_value(data->value, rawdata->value, data->type);
 
 	NOTA_INFO("Data overwritten successfully");
-}
-
-void nota_data_writes(NotaData *buffer, size_t max_size, NotaRawData *rawdata, size_t *centences)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(rawdata);
-	NOTA_WARNING_NULL(centences);
-	NOTA_WARNING_IF(*centences >= 0);
-	NOTA_WARNING_IF(max_size <= *centences);
-
-	if (buffer == NULL || rawdata == NULL || centences == NULL || *centences <= 0 || *centences >= max_size) {
-		return;
-	}
-
-	for (size_t i = 0; i < *centences; i++) {
-		nota_data_write(&buffer[i], &rawdata[i]);
-	}
-
-	NOTA_INFO("All data was overwritten successfully");
 }

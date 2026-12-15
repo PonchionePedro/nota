@@ -22,19 +22,4 @@ size_t nota_count_centences(const char *file);
  */
 bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek);
 
-/**
- * @brief Allocates the memory neded to hold, the content of the file.
- *
- * @param file A file whit the extension `.nota`.
- * @param centences Count of the NotaRawData allocated.
- */
-NotaRawData *nota_raw_data_alloc(const char *file, size_t *centences);
-
-/**
- * @brief Frees the memory allocated for the function `nota_raw_data_alloc`.
- *
- * @note Also sets the pointer `*buffer` as null.
- */
-void nota_raw_data_free(NotaRawData **buffer);
-
 #endif /* NOTA_RAW_DATA */
