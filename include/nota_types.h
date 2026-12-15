@@ -58,6 +58,16 @@ struct NotaData {
 };
 
 /**
+ * @brief Buffer to hold a nota file.
+ */
+struct NotaFileBuffer {
+	char top_separator[NOTA_FORMAT_SPACE]; // A stetic separator pound the heder.
+	char heder[NOTA_FORMAT_SPACE]; // File name & nota vertion.
+	char middle_separator[NOTA_FORMAT_SPACE]; // A stetic separator under the heder.
+	char body[NOTA_BODY_LENGTH + NOTA_FORMAT_SPACE]; // Body of the file & the final separator.
+};
+
+/**
  * @brief User interface to using nota.
  */
 typedef struct Nota Nota_t;
@@ -66,6 +76,7 @@ struct Nota {
 	char name[NOTA_MAX_ARCHIVE_NAME_LENGTH]; // Name of the file
 	NotaData _data[NOTA_MAX_CENTENCES]; // Centences translated.
 	size_t _data_count; // Count of centences.
+	struct NotaFileBuffer file;
 };
 
 #endif /* NOTA_TYPES */

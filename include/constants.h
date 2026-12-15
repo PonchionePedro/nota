@@ -28,4 +28,24 @@
  */
 #define NOTA_MAX_CENTENCES 64
 
+/**
+ * @brief Max Length of a nota centence.
+ */
+#define NOTA_MAX_CENTENCE_LENGTH (NOTA_MAX_SYMBOL_LENGTH + NOTA_MAX_TYPE_LENGTH + NOTA_MAX_SYMBOL_LENGTH + 8)
+
+/**
+ * @brief Max Length of the body of the file.
+ */
+#define NOTA_BODY_LENGTH (NOTA_MAX_CENTENCE_LENGTH * NOTA_MAX_CENTENCES)
+
+/**
+ * @brief Length of the format of the heder and separators.
+ */
+#define NOTA_FORMAT_SPACE 65
+
+/**
+ * @brief A stetic seprartor.
+ */
+#define NOTA_FORMAT_SEPARATOR "================================================================\n"
+
 #endif /* NOTA_CONSTANT */

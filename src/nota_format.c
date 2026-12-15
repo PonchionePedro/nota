@@ -9,7 +9,6 @@
 
 #define NOTA_MAX_FORMAT_NAME_LENGTH 40
 
-#define NOTA_FORMAT_SEPARATOR "================================================================\n"
 #define NOTA_FORMAT_HEDER "%s %s %s\n"
 
 #define NOTA_FORMAT_CENTENCE_MAX_LENGTH 16
