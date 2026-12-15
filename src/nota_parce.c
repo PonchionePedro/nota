@@ -8,8 +8,6 @@
 #include "nota_log.h"
 #include "nota_types.h"
 
-// Centences
-
 size_t nota_count_centences(const char *file)
 {
 	NOTA_WARNING_NULL(file);
