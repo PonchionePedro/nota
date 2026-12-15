@@ -48,7 +48,25 @@ void nota_data_value(NotaValue value, NotaRawSymbol rawvalue, NotaType type)
 	}
 }
 
-void nota_data_write(NotaData *buffer, size_t max_size, NotaRawData *rawdata, size_t *centences)
+void nota_data_write(NotaData *data, NotaRawData *rawdata)
+{
+	NOTA_WARNING_NULL(data);
+	NOTA_WARNING_NULL(rawdata);
+
+	if (data == NULL || rawdata == NULL) {
+		return;
+	}
+
+	memcpy(data->name, rawdata->name, NOTA_MAX_SYMBOL_LENGTH - 2);
+	data->name[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+
+	data->type = nota_data_type(rawdata->type);
+	nota_data_value(data->value, rawdata->value, data->type);
+
+	NOTA_INFO("Data overwritten successfully");
+}
+
+void nota_data_writes(NotaData *buffer, size_t max_size, NotaRawData *rawdata, size_t *centences)
 {
 	NOTA_WARNING_NULL(buffer);
 	NOTA_WARNING_NULL(rawdata);
@@ -61,13 +79,8 @@ void nota_data_write(NotaData *buffer, size_t max_size, NotaRawData *rawdata, si
 	}
 
 	for (size_t i = 0; i < *centences; i++) {
-
-		memcpy(buffer[i].name, rawdata[i].name, NOTA_MAX_SYMBOL_LENGTH - 2);
-		buffer[i].name[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
-
-		buffer[i].type = (NotaType)nota_data_type(rawdata[i].type);
-		nota_data_value(buffer[i].value, rawdata[i].value, buffer[i].type);
+		nota_data_write(&buffer[i], &rawdata[i]);
 	}
 
-	NOTA_INFO("Data was overwritten successfully");
+	NOTA_INFO("All data was overwritten successfully");
 }

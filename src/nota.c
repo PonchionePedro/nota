@@ -1,5 +1,4 @@
 #include <stddef.h>
-#include <stdlib.h>
 #include <string.h>
 
 #include "constants.h"
@@ -101,7 +100,7 @@ void nota_load(Nota_t *nota, const char *path)
 	nota->_data_count = 0;
 
 	NotaRawData *rawdata = nota_raw_data_alloc(file, &nota->_data_count);
-	nota_data_write(nota->_data, NOTA_MAX_CENTENCES, rawdata, &nota->_data_count);
+	nota_data_writes(nota->_data, NOTA_MAX_CENTENCES, rawdata, &nota->_data_count);
 
 	nota_raw_data_free(&rawdata);
 	nota_raw_file_read_free(&buffer);
