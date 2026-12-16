@@ -6,64 +6,44 @@
 #include "nota_types.h"
 
 /**
- * @brief Allocates the memory neded to hold, a cenetence.
+ * @brief Overwrites the memory neded to hold, a cenetence.
  *
- * @param data Pointer to the NotaData struct
+ * @param buffer The buffer of a Nota_t.
+ * @param data Pointer to the NotaData struct.
+ * @param offset Total length of the previous centences.
  * @param length Length of the formated text.
+ *
+ * @note It doesnt reset length at 0.
  */
-char *nota_format_data_alloc(NotaData *data, size_t *length);
+void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length);
 
 /**
- * @brief Frees the memory allocated for the function `nota_format_data_alloc`.
+ * @brief Overwrites the memory neded to hold, the body of the file.
  *
- * @note Also sets the pointer `*buffer` as null.
- */
-void nota_format_data_free(char **buffer);
-
-/**
- * @brief Allocates the memory neded to hold, the body of the file.
- *
- * @param data NotaData buffer that holds several centences.
- * @param centences Count of the centences on the buffer.
+ * @param buffer The buffer of a Nota_t.
+ * @param data Pointer to a data array.
+ * @param centences Count of NotaData structs in the array.
  * @param length Length of the formated text.
+ *
+ * @note It doesnt reset length at 0.
  */
-char *nota_format_file_alloc(NotaData *data, size_t centences, size_t *length);
+void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length);
 
 /**
- * @brief Frees the memory allocated for the function `nota_format_file_alloc`.
+ * @brief Overwrites the memory neded to hold, the heder of the file.
  *
- * @note Also sets the pointer `*buffer` as null.
+ * @param buffer The buffer of a Nota_t.
+ * @param nota Nota_t instance allocated for the user.
  */
-void nota_format_file_free(char **buffer);
+void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota);
 
 /**
- * @brief Allocates the memory neded to hold, the heder of the nota file.
+ * @brief Overwrites the memory neded to hold, a nota file.
  *
- * @param nota Nota_t that reprecents the file.
- * @param length Length of the formated text.
- */
-char *nota_format_heder_alloc(Nota_t *nota, size_t *length);
-
-/**
- * @brief Frees the memory allocated for the function `nota_format_heder_alloc`.
+ * @param nota Nota_t instance allocated for the user.
  *
- * @note Also sets the pointer `*buffer` as null.
+ * @return The length of the overwritten data.
  */
-void nota_format_heder_free(char **buffer);
-
-/**
- * @brief Allocates the memory neded to hold, the hole file.
- *
- * @param nota Nota_t that reprecents the file.
- * @param length Length of the formated text.
- */
-char *nota_format_alloc(Nota_t *nota, size_t *length);
-
-/**
- * @brief Frees the memory allocated for the function `nota_format_alloc`.
- *
- * @note Also sets the pointer `*buffer` as null.
- */
-void nota_format_free(char **buffer);
+size_t nota_format_write(Nota_t *nota);
 
 #endif /* NOTA_FORMAT */

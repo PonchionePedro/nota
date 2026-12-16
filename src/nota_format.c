@@ -1,6 +1,5 @@
 #include <stddef.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
 #include "constants.h"
@@ -9,11 +8,9 @@
 
 #define NOTA_MAX_FORMAT_NAME_LENGTH 40
 
-#define NOTA_FORMAT_HEDER "%s %s %s\n"
-
 #define NOTA_FORMAT_CENTENCE_MAX_LENGTH 16
 
-const char *nota_type_literal(NotaType type)
+const char *_nota_type_literal(NotaType type)
 {
 	switch (type) {
 
@@ -25,7 +22,7 @@ const char *nota_type_literal(NotaType type)
 	}
 }
 
-size_t nota_format_value_length(NotaValue value, NotaType type)
+size_t _nota_format_value_length(NotaValue value, NotaType type)
 {
 	NOTA_WARNING_NULL(value);
 
@@ -48,143 +45,84 @@ size_t nota_format_value_length(NotaValue value, NotaType type)
 	return length;
 }
 
-const char *nota_format_type(NotaType type)
+const char *_nota_format_type(NotaType type)
 {
 	switch (type) {
 
 	case NOTA_STRING:
-		return "* %s (%s)\n\"%s\"\n";
+		return "* %s (%s)\n\"%s\"\n\n";
 
 	default:
 		return NULL;
 	}
 }
 
-char *nota_format_data_alloc(NotaData *data, size_t *length)
+void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length)
 {
+
 	NOTA_WARNING_NULL(data);
 	NOTA_WARNING_IF(NOTA_NULL != data->type);
 
 	if (data == NULL || data->type == NOTA_NULL) {
-		return NULL;
-	}
-
-	const char *format = nota_format_type(data->type);
-	NOTA_WARNING_NULL(format);
-
-	if (format == NULL) {
-		return NULL;
-	}
-
-	const char *TYPE_LITERAL = nota_type_literal(data->type);
-	NOTA_WARNING_NULL(TYPE_LITERAL);
-
-	if (TYPE_LITERAL == NULL) {
-		return NULL;
-	}
-
-	size_t format_centence_length = strnlen(format, NOTA_FORMAT_CENTENCE_MAX_LENGTH);
-	size_t length_name = strnlen(data->name, NOTA_MAX_SYMBOL_LENGTH);
-	size_t length_type = strnlen(TYPE_LITERAL, NOTA_MAX_TYPE_LENGTH);
-	size_t length_value = nota_format_value_length(data->value, data->type);
-
-	size_t format_length = format_centence_length + length_name + length_type + length_value;
-
-	char *buffer = malloc(format_length * sizeof(char));
-	NOTA_WARNING_NULL(buffer);
-
-	if (buffer == NULL) {
-		return NULL;
-	}
-	NOTA_INFO("Data Format allocated succssesfully");
-
-	*length = snprintf(buffer, format_length, format, data->name, TYPE_LITERAL, data->value);
-
-	return buffer;
-}
-
-void nota_format_data_free(char **buffer)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
-
-	if (buffer == NULL || *buffer == NULL) {
 		return;
 	}
 
-	NOTA_INFO("Data format freed succssesfully");
+	const char *format = _nota_format_type(data->type);
+	NOTA_WARNING_NULL(format);
 
-	free(*buffer);
-	*buffer = NULL;
+	if (format == NULL) {
+		return;
+	}
+
+	const char *TYPE_LITERAL = _nota_type_literal(data->type);
+	NOTA_WARNING_NULL(TYPE_LITERAL);
+
+	if (TYPE_LITERAL == NULL) {
+		return;
+	}
+
+	size_t format_centence_length = strlen(format);
+	size_t length_name = strnlen(data->name, NOTA_MAX_SYMBOL_LENGTH);
+	size_t length_type = strnlen(TYPE_LITERAL, NOTA_MAX_TYPE_LENGTH);
+	size_t length_value = _nota_format_value_length(data->value, data->type);
+
+	size_t format_length = format_centence_length + length_name + length_type + length_value;
+
+	*length = snprintf((buffer->named.body + offset), format_length, format, data->name, TYPE_LITERAL, data->value);
+
+	NOTA_INFO("Data format overwritten succssesfully");
 }
 
-char *nota_format_file_alloc(NotaData *data, size_t centences, size_t *length)
+void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length)
 {
 	NOTA_WARNING_NULL(data);
 	NOTA_WARNING_IF(centences > 0);
 
 	if (data == NULL || centences == 0) {
-		return NULL;
-	}
-
-	size_t buffer_length = centences * 2;
-	size_t format_length[centences];
-	char *fdata[centences];
-
-	for (size_t i = 0; i < centences; i++) {
-		fdata[i] = nota_format_data_alloc(&data[i], &format_length[i]);
-		buffer_length += format_length[i];
-	}
-
-	char *buffer = malloc(buffer_length * sizeof(char));
-	NOTA_WARNING_NULL(buffer);
-
-	if (buffer == NULL) {
-		return NULL;
-	}
-	NOTA_INFO("File format allocated succssesfully");
-
-	buffer[0] = '\0';
-
-	for (size_t i = 0; i < centences; i++) {
-
-		strncat(buffer, fdata[i], format_length[i]);
-		strncat(buffer, "\n", 1);
-
-		nota_format_data_free(&fdata[i]);
-	}
-
-	*length = buffer_length;
-
-	return buffer;
-}
-
-void nota_format_file_free(char **buffer)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
-
-	if (buffer == NULL || *buffer == NULL) {
 		return;
 	}
 
-	NOTA_INFO("File format freed succssesfully");
+	size_t offset = 0;
 
-	free(*buffer);
-	*buffer = NULL;
-}
-
-char *nota_format_heder_alloc(Nota_t *nota, size_t *length)
-{
-	NOTA_WARNING_NULL(nota);
-	NOTA_WARNING_NULL(length);
-
-	if (nota == NULL || length == NULL) {
-		return NULL;
+	for (size_t i = 0; i < centences; i++) {
+		nota_format_data_write(buffer, &data[i], offset, length);
+		offset += *length;
 	}
 
-	const int nota_length = 5;
-	const int vertion_length = 6;
+	*length = offset;
+
+	NOTA_INFO("Body format overwritten succssesfully");
+}
+
+void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota)
+{
+	NOTA_WARNING_NULL(buffer);
+	NOTA_WARNING_NULL(nota);
+
+	if (buffer == NULL || nota == NULL) {
+		return;
+	}
+
 	int name_length = strnlen(nota->name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
 
 	char name[NOTA_MAX_FORMAT_NAME_LENGTH] = { 0 };
@@ -201,117 +139,36 @@ char *nota_format_heder_alloc(Nota_t *nota, size_t *length)
 		name_length = NOTA_MAX_FORMAT_NAME_LENGTH;
 	}
 
-	int heder_length = nota_length + vertion_length + name_length + 2;
-	char *format = malloc(heder_length * sizeof(char));
-	NOTA_WARNING_NULL(format);
+	int heder_length = NOTA_FORMAT_LIBNAME_LENGTH + NOTA_FORMAT_VERTION_LENGTH + name_length + 2;
 
-	if (format == NULL) {
-		return NULL;
-	}
-
-	snprintf(format, heder_length, NOTA_FORMAT_HEDER, "nota", name, NOTA_VERTION);
-
-	const float space = 64.0f;
+	size_t length = 0;
+	const float space = NOTA_FORMAT_SPACE - 1;
 	int padding = (int)((space / 2.0f) - (heder_length / 2.0f));
-	int size = heder_length + padding;
 
-	char *buffer = malloc(size * sizeof(char));
-	NOTA_WARNING_NULL(buffer);
+	memset(buffer->named.heder, ' ', NOTA_FORMAT_SPACE);
 
-	if (buffer == NULL) {
-		return NULL;
-	}
-	NOTA_INFO("Heder format allocated succssesfully");
+	length = snprintf(buffer->named.heder, space, "%*s %s %s", padding, NOTA_FORMAT_LIBNAME, name, NOTA_VERTION);
 
-	*length = size;
+	buffer->named.heder[length] = ' ';
+	buffer->named.heder[NOTA_FORMAT_SPACE - 1] = '\n';
 
-	snprintf(buffer, size, "%*s", size, format);
-	free(format);
-
-	return buffer;
+	NOTA_INFO("Heder format overwritten succssesfully");
 }
 
-void nota_format_heder_free(char **buffer)
+size_t nota_format_write(Nota_t *nota)
 {
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
+	size_t length = 0;
 
-	if (buffer == NULL || *buffer == NULL) {
-		return;
-	}
+	memcpy(nota->file.named.top_separator, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
+	nota_format_heder_write(&nota->file, nota);
+	memcpy(nota->file.named.middle_separator, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
+	nota->file.named.jump = '\n';
 
-	NOTA_INFO("Heder format freed succssesfully");
+	nota_format_body_write(&nota->file, nota->_data, nota->_data_count, &length);
 
-	free(*buffer);
-	*buffer = NULL;
-}
+	memcpy((nota->file.named.body) + length, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
 
-char *nota_format_alloc(Nota_t *nota, size_t *length)
-{
-	NOTA_WARNING_NULL(nota);
-	NOTA_WARNING_NULL(length);
+	NOTA_INFO("Format overwritten succssesfully");
 
-	if (nota == NULL || length == NULL) {
-		return NULL;
-	}
-
-	size_t heder_size = 0;
-	size_t content_size = 0;
-	size_t cursor = 0;
-
-	char *heder = nota_format_heder_alloc(nota, &heder_size);
-	heder[heder_size - 1] = '\n';
-
-	char *content = nota_format_file_alloc(nota->_data, nota->_data_count, &content_size);
-	content[content_size - 1] = '\0';
-
-	size_t buffer_size = 196 + heder_size + content_size;
-
-	char *buffer = malloc(buffer_size * sizeof(char));
-	NOTA_WARNING_NULL(buffer);
-
-	if (buffer == NULL) {
-		return NULL;
-	}
-	NOTA_INFO("Nota format allocated succssesfully");
-
-	memcpy(buffer, NOTA_FORMAT_SEPARATOR, 65);
-	cursor += 65;
-
-	memcpy((buffer + cursor), heder, heder_size);
-	cursor += heder_size;
-
-	memcpy((buffer + cursor), NOTA_FORMAT_SEPARATOR, 65);
-	cursor += 65;
-
-	buffer[cursor] = '\n';
-	cursor += 1;
-
-	memcpy((buffer + cursor), content, content_size);
-	cursor += content_size;
-
-	strncat(buffer, NOTA_FORMAT_SEPARATOR, 65);
-	cursor += 65;
-
-	nota_format_file_free(&content);
-	nota_format_heder_free(&heder);
-
-	*length = cursor - nota->_data_count;
-
-	return buffer;
-}
-
-void nota_format_free(char **buffer)
-{
-	NOTA_WARNING_NULL(buffer);
-	NOTA_WARNING_NULL(*buffer);
-
-	if (buffer == NULL || *buffer == NULL) {
-		return;
-	}
-
-	NOTA_INFO("Nota format freed succssesfully");
-
-	free(*buffer);
-	*buffer = NULL;
+	return (NOTA_FORMAT_SPACE * 4 + length + 1);
 }

@@ -66,7 +66,7 @@ union NotaFileBuffer {
 		char heder[NOTA_FORMAT_SPACE]; // File name & nota vertion.
 		char middle_separator[NOTA_FORMAT_SPACE]; // A stetic separator under the heder.
 		char jump; // Maxwell jump!
-		char body[NOTA_BODY_LENGTH + NOTA_FORMAT_SPACE]; // Body of the file & the final separator.}
+		char body[NOTA_BODY_LENGTH + NOTA_FORMAT_SPACE]; // Body of the file & the final separator.
 	} named; // Named space for all the parts of the file.
 
 	char buffer[NOTA_FORMAT_SPACE * 4 + NOTA_BODY_LENGTH + 1]; // The hole file.

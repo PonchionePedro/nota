@@ -8,14 +8,12 @@
 #include "nota_log.h"
 #include "nota_parce.h"
 #include "nota_raw_file.h"
-#include "nota_static_format.h"
 #include "nota_types.h"
 
 #include "nota_data.c"
 #include "nota_format.c"
 #include "nota_parce.c"
 #include "nota_raw_file.c"
-#include "nota_static_format.c"
 
 #define NOTA_PATH_BUFFER_LENGTH 1024
 #define NOTA_MAX_PATH_LENGTH 762
@@ -123,11 +121,9 @@ void nota_write(Nota_t *nota, const char *path)
 	_nota_path(path, nota->name, path_buffer);
 
 	size_t size = 0;
-	char *data = nota_format_alloc(nota, &size);
 
-	nota_raw_file_write((char *)path_buffer, data, size);
-
-	nota_format_free(&data);
+	size = nota_format_write(nota);
+	nota_raw_file_write((char *)path_buffer, nota->file.buffer, size);
 
 	NOTA_INFO("Nota file wrote successfully");
 }

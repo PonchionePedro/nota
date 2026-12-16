@@ -13,6 +13,7 @@ This is a basic **Nota** file that holds the value `"Hello World!"` under the ke
 "Hello World!"
 
 ================================================================
+
 ```
 
 For more info on how to use these files, check out [examples](examples).
