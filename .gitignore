@@ -5,3 +5,6 @@ build
 test
 Makefile
 makefile
+example_load
+example_write
+app
