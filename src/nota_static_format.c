@@ -8,8 +8,6 @@
 
 #define NOTA_MAX_FORMAT_NAME_LENGTH 40
 
-#define NOTA_FORMAT_HEDER "%s %s %s\n"
-
 #define NOTA_FORMAT_CENTENCE_MAX_LENGTH 16
 
 const char *_nota_type_literal(NotaType type)
@@ -108,4 +106,59 @@ void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t
 		nota_format_data_write(buffer, &data[i], offset, length);
 		offset += *length;
 	}
+
+	*length = offset;
+}
+
+void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota)
+{
+	NOTA_WARNING_NULL(buffer);
+	NOTA_WARNING_NULL(nota);
+
+	if (buffer == NULL || nota == NULL) {
+		return;
+	}
+
+	int name_length = strnlen(nota->name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
+
+	char name[NOTA_MAX_FORMAT_NAME_LENGTH] = { 0 };
+
+	memcpy(name, nota->name, NOTA_MAX_FORMAT_NAME_LENGTH - 2);
+	name[NOTA_MAX_FORMAT_NAME_LENGTH - 1] = '\0';
+
+	if (name_length > NOTA_MAX_FORMAT_NAME_LENGTH) {
+
+		memcpy((name + NOTA_MAX_FORMAT_NAME_LENGTH - 9), "...", 3);
+		memcpy((name + NOTA_MAX_FORMAT_NAME_LENGTH - 6), (nota->name + (name_length - 4)), 4);
+		name[NOTA_MAX_FORMAT_NAME_LENGTH - 1] = '\0';
+
+		name_length = NOTA_MAX_FORMAT_NAME_LENGTH;
+	}
+
+	int heder_length = NOTA_FORMAT_LIBNAME_LENGTH + NOTA_FORMAT_VERTION_LENGTH + name_length + 2;
+
+	size_t length = 0;
+	const float space = NOTA_FORMAT_SPACE - 1;
+	int padding = (int)((space / 2.0f) - (heder_length / 2.0f));
+
+	memset(buffer->named.heder, ' ', NOTA_FORMAT_SPACE);
+
+	length = snprintf(buffer->named.heder, space, "%*s %s %s", padding, NOTA_FORMAT_LIBNAME, name, NOTA_VERTION);
+
+	buffer->named.heder[length] = ' ';
+	buffer->named.heder[NOTA_FORMAT_SPACE - 1] = '\n';
+}
+
+void nota_format_write(Nota_t *nota)
+{
+	size_t length = 0;
+
+	memcpy(nota->file.named.top_separator, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
+	nota_format_heder_write(&nota->file, nota);
+	memcpy(nota->file.named.middle_separator, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
+	nota->file.named.jump = '\n';
+
+	nota_format_body_write(&nota->file, nota->_data, nota->_data_count, &length);
+
+	memcpy((nota->file.named.body) + length, NOTA_FORMAT_SEPARATOR, NOTA_FORMAT_SPACE);
 }

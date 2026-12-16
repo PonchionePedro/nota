@@ -6,7 +6,7 @@
 #include "nota_types.h"
 
 /**
- * @brief Allocates the memory neded to hold, a cenetence.
+ * @brief Overwrites the memory neded to hold, a cenetence.
  *
  * @param buffer The buffer of a Nota_t.
  * @param data Pointer to the NotaData struct.
@@ -18,7 +18,7 @@
 void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length);
 
 /**
- * @brief Allocates the memory neded to hold, the body of the file.
+ * @brief Overwrites the memory neded to hold, the body of the file.
  *
  * @param buffer The buffer of a Nota_t.
  * @param data Pointer to a data array.
@@ -28,5 +28,20 @@ void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t
  * @note It doesnt reset length at 0.
  */
 void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length);
+
+/**
+ * @brief Overwrites the memory neded to hold, the heder of the file.
+ *
+ * @param buffer The buffer of a Nota_t.
+ * @param nota Nota_t instance allocated for the user.
+ */
+void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota);
+
+/**
+ * @brief Overwrites the memory neded to hold, a nota file.
+ *
+ * @param nota Nota_t instance allocated for the user.
+ */
+void nota_format_write(Nota_t *nota);
 
 #endif /* NOTA_STATIC_FORMAT */

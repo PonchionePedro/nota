@@ -10,8 +10,8 @@
 /**
  * @brief The tag that appears in the heder of the file.
  */
-#define NOTA_FORMAT_NAME "nota"
-#define NOTA_FORMAT_NAME_LENGTH 5
+#define NOTA_FORMAT_LIBNAME "nota"
+#define NOTA_FORMAT_LIBNAME_LENGTH 5
 
 /**
  * @brief Max length the name of a nota file.
