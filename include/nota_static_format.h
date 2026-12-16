@@ -1,0 +1,32 @@
+#ifndef NOTA_STATIC_FORMAT
+#define NOTA_STATIC_FORMAT
+
+#include <stddef.h>
+
+#include "nota_types.h"
+
+/**
+ * @brief Allocates the memory neded to hold, a cenetence.
+ *
+ * @param buffer The buffer of a Nota_t.
+ * @param data Pointer to the NotaData struct.
+ * @param offset Total length of the previous centences.
+ * @param length Length of the formated text.
+ *
+ * @note It doesnt reset length at 0.
+ */
+void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length);
+
+/**
+ * @brief Allocates the memory neded to hold, the body of the file.
+ *
+ * @param buffer The buffer of a Nota_t.
+ * @param data Pointer to a data array.
+ * @param centences Count of NotaData structs in the array.
+ * @param length Length of the formated text.
+ *
+ * @note It doesnt reset length at 0.
+ */
+void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length);
+
+#endif /* NOTA_STATIC_FORMAT */

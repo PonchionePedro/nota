@@ -5,6 +5,13 @@
  * @brief Current vertion of the nota librery.
  */
 #define NOTA_VERTION "0.1.0"
+#define NOTA_FORMAT_VERTION_LENGTH 6
+
+/**
+ * @brief The tag that appears in the heder of the file.
+ */
+#define NOTA_FORMAT_NAME "nota"
+#define NOTA_FORMAT_NAME_LENGTH 5
 
 /**
  * @brief Max length the name of a nota file.

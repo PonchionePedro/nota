@@ -8,12 +8,14 @@
 #include "nota_log.h"
 #include "nota_parce.h"
 #include "nota_raw_file.h"
+#include "nota_static_format.h"
 #include "nota_types.h"
 
 #include "nota_data.c"
 #include "nota_format.c"
 #include "nota_parce.c"
 #include "nota_raw_file.c"
+#include "nota_static_format.c"
 
 #define NOTA_PATH_BUFFER_LENGTH 1024
 #define NOTA_MAX_PATH_LENGTH 762
@@ -47,6 +49,11 @@ void nota_initialize(Nota_t *nota, const char *name)
 		return;
 	}
 
+	memset(nota->name, '\0', sizeof(nota->name));
+	memset(nota->file.buffer, '\0', sizeof(nota->file.buffer));
+	memset(nota->_data, 0, sizeof(nota->_data));
+	nota->_data_count = 0;
+
 	size_t length = strnlen(name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
 
 	if (length > 0) {
@@ -60,9 +67,6 @@ void nota_initialize(Nota_t *nota, const char *name)
 
 		NOTA_INFO("Invalid name using default name");
 	}
-
-	memset(nota->_data, 0, sizeof(nota->_data));
-	nota->_data_count = 0;
 
 	NOTA_INFO("Nota initialized successfully");
 }

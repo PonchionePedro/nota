@@ -60,11 +60,16 @@ struct NotaData {
 /**
  * @brief Buffer to hold a nota file.
  */
-struct NotaFileBuffer {
-	char top_separator[NOTA_FORMAT_SPACE]; // A stetic separator pound the heder.
-	char heder[NOTA_FORMAT_SPACE]; // File name & nota vertion.
-	char middle_separator[NOTA_FORMAT_SPACE]; // A stetic separator under the heder.
-	char body[NOTA_BODY_LENGTH + NOTA_FORMAT_SPACE]; // Body of the file & the final separator.
+union NotaFileBuffer {
+	struct {
+		char top_separator[NOTA_FORMAT_SPACE]; // A stetic separator pound the heder.
+		char heder[NOTA_FORMAT_SPACE]; // File name & nota vertion.
+		char jump; // Maxwell jump!
+		char middle_separator[NOTA_FORMAT_SPACE]; // A stetic separator under the heder.
+		char body[NOTA_BODY_LENGTH + NOTA_FORMAT_SPACE]; // Body of the file & the final separator.}
+	} named; // Named space for all the parts of the file.
+
+	char buffer[NOTA_FORMAT_SPACE * 4 + NOTA_BODY_LENGTH + 1]; // The hole file.
 };
 
 /**
@@ -76,7 +81,7 @@ struct Nota {
 	char name[NOTA_MAX_ARCHIVE_NAME_LENGTH]; // Name of the file
 	NotaData _data[NOTA_MAX_CENTENCES]; // Centences translated.
 	size_t _data_count; // Count of centences.
-	struct NotaFileBuffer file;
+	union NotaFileBuffer file; // Buffer to hold the file
 };
 
 #endif /* NOTA_TYPES */
