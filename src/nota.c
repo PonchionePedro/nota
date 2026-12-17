@@ -5,6 +5,7 @@
 #include "nota.h"
 #include "nota_data.h"
 #include "nota_format.h"
+#include "nota_hash.h"
 #include "nota_log.h"
 #include "nota_parce.h"
 #include "nota_raw_file.h"
@@ -12,6 +13,7 @@
 
 #include "nota_data.c"
 #include "nota_format.c"
+#include "nota_hash.c"
 #include "nota_parce.c"
 #include "nota_raw_file.c"
 
