@@ -15,9 +15,6 @@
 #include "nota_parce.c"
 #include "nota_raw_file.c"
 
-#define NOTA_PATH_BUFFER_LENGTH 1024
-#define NOTA_MAX_PATH_LENGTH 762
-
 void _nota_path(const char *path, const char *name, char *buffer)
 {
 	NOTA_WARNING_NULL(path);
@@ -32,9 +29,9 @@ void _nota_path(const char *path, const char *name, char *buffer)
 	size_t name_length = strnlen(name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
 
 	if (path_length == 0) {
-		snprintf(buffer, name_length + 6, "%s.nota", name);
+		snprintf(buffer, name_length + NOTA_FORMAT_LIBNAME_LENGTH, "%s.nota", name);
 	} else {
-		snprintf(buffer, path_length + name_length + 7, "%s/%s.nota", path, name);
+		snprintf(buffer, path_length + name_length + NOTA_FORMAT_LIBNAME_LENGTH + 1, "%s/%s.nota", path, name);
 	}
 }
 

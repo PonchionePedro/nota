@@ -55,4 +55,19 @@
  */
 #define NOTA_FORMAT_SEPARATOR "================================================================\n"
 
+/**
+ * @brief Length of the path buffer in a load/write function.
+ */
+#define NOTA_PATH_BUFFER_LENGTH 1024
+
+/**
+ * @brief Length of the extention of the file.
+ */
+#define NOTA_EXTENTION_LENGTH (NOTA_FORMAT_LIBNAME_LENGTH + 1)
+
+/**
+ * @brief Length of the path extention of the file.
+ */
+#define NOTA_MAX_PATH_LENGTH (NOTA_PATH_BUFFER_LENGTH - NOTA_MAX_ARCHIVE_NAME_LENGTH - NOTA_FORMAT_LIBNAME_LENGTH)
+
 #endif /* NOTA_CONSTANT */
