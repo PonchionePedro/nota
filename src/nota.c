@@ -31,9 +31,9 @@ void _nota_path(const char *path, const char *name, char *buffer)
 	size_t name_length = strnlen(name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
 
 	if (path_length == 0) {
-		snprintf(buffer, name_length + NOTA_FORMAT_LIBNAME_LENGTH, "%s.nota", name);
+		snprintf(buffer, name_length + NOTA_FORMAT_LIBNAME_LENGTH + 1, "%s.nota", name);
 	} else {
-		snprintf(buffer, path_length + name_length + NOTA_FORMAT_LIBNAME_LENGTH + 1, "%s/%s.nota", path, name);
+		snprintf(buffer, path_length + name_length + NOTA_FORMAT_LIBNAME_LENGTH + 2, "%s/%s.nota", path, name);
 	}
 }
 
@@ -100,7 +100,7 @@ void nota_load(Nota_t *nota, const char *path)
 
 	nota->_data_count = 0;
 
-	nota_parce_file(nota->_data, NOTA_MAX_CENTENCES, file, &nota->_data_count);
+	nota_parce_file(nota, file);
 
 	nota_raw_file_read_free(&buffer);
 
@@ -158,6 +158,8 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value)
 	memcpy(nota->_data[nota->_data_count].value, value, value_length);
 	nota->_data[nota->_data_count].value[value_length + 1] = '\0';
 
+	nota_hash_set(nota, name, nota->_data_count);
+
 	nota->_data_count++;
 }
 
@@ -170,12 +172,7 @@ NotaValue *nota_value(Nota_t *nota, const char *name)
 		return NULL;
 	}
 
-	for (size_t i = 0; i < nota->_data_count; i++) {
+	size_t index = nota_hash_get(nota, name);
 
-		if (strncmp(nota->_data[i].name, name, NOTA_MAX_SYMBOL_LENGTH) == 0) {
-			return &nota->_data[i].value;
-		}
-	}
-
-	return NULL;
+	return &nota->_data[index].value;
 }

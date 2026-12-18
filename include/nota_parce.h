@@ -1,7 +1,6 @@
 #ifndef NOTA_RAW_DATA
 #define NOTA_RAW_DATA
 
-#include <stdbool.h>
 #include <stddef.h>
 
 #include "nota_types.h"
@@ -16,10 +15,9 @@ size_t nota_count_centences(const char *file);
 /**
  * @brief Parce the first centence found.
  *
- * @param centence The text that holds the centence.
- * @param buffer Pointer to a NotaRawData allocated for the user.
- * @param seek The index of the last charcter read.
+ * @param nota Nota_t instance allocated for the user.
+ * @param file The `.nota` file to parce.
  */
-bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek);
+void nota_parce_file(Nota_t *nota, const char *file);
 
 #endif /* NOTA_RAW_DATA */

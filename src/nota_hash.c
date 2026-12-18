@@ -73,7 +73,7 @@ void nota_hash_set(Nota_t *nota, const char *key, size_t value_index)
 	nota->hash_table[index].index = value_index;
 	nota->hash_table[index].used = true;
 
-	NOTA_INFO("Hash index seted successfully.");
+	NOTA_INFO("Hash index seted successfully");
 }
 
 size_t nota_hash_get(Nota_t *nota, const char *key)
@@ -100,7 +100,7 @@ size_t nota_hash_get(Nota_t *nota, const char *key)
 		}
 	}
 
-	NOTA_INFO("Hash index got successfully.");
+	NOTA_INFO("Hash index got successfully");
 
 	return nota->hash_table[index].index;
 }

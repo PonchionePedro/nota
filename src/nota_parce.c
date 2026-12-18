@@ -1,10 +1,10 @@
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdio.h>
 #include <string.h>
 
 #include "constants.h"
 #include "nota_data.h"
+#include "nota_hash.h"
 #include "nota_log.h"
 #include "nota_types.h"
 
@@ -119,35 +119,33 @@ bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek
 	return false;
 }
 
-void nota_parce_file(NotaData *buffer, size_t max_size, const char *file, size_t *centences)
+void nota_parce_file(Nota_t *nota, const char *file)
 {
-	NOTA_WARNING_NULL(buffer);
+	NOTA_WARNING_NULL(nota);
 	NOTA_WARNING_NULL(file);
-	NOTA_WARNING_NULL(centences);
-	NOTA_WARNING_IF(*centences >= 0);
-	NOTA_WARNING_IF(*centences <= max_size);
 
-	if (buffer == NULL || file == NULL || centences == NULL || *centences < 0 || *centences >= max_size) {
+	if (nota == NULL || file == NULL) {
 		return;
 	}
 
 	bool next = false;
 	size_t seek = 0;
 
-	*centences = nota_count_centences(file);
-	NOTA_WARNING_IF(*centences >= 0);
+	nota->_data_count = nota_count_centences(file);
+	NOTA_WARNING_IF(nota->_data_count >= 0);
 
-	if (*centences <= 0) {
+	if (nota->_data_count <= 0) {
 		return;
 	}
 
 	NotaRawData temporal_raw_data = { 0 };
 
-	for (size_t i = 0; i < *centences; i++) {
+	for (size_t i = 0; i < nota->_data_count; i++) {
 
 		next = nota_parce_centence((file + seek), &temporal_raw_data, &seek);
 
-		nota_data_write(&buffer[i], &temporal_raw_data);
+		nota_data_write(&nota->_data[i], &temporal_raw_data);
+		nota_hash_set(nota, nota->_data[i].name, i);
 
 		if (!next) {
 			break;
