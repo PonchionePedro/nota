@@ -22,25 +22,24 @@ NotaType nota_data_type(const NotaRawType rawtype)
 
 void nota_data_value(NotaValue value, const NotaRawSymbol rawvalue, const NotaType type)
 {
-	NOTA_WARNING_NULL(value);
 	NOTA_WARNING_NULL(rawvalue);
 
-	if (value == NULL || rawvalue == NULL) {
+	if (rawvalue == NULL) {
 		return;
 	}
 
 	switch (type) {
 
 	case NOTA_STRING:
-		memcpy(value, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
-		value[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+		memcpy(value.string, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
+		value.string[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
 
 		NOTA_INFO("String loaded");
 		break;
 
 	default:
-		memcpy(value, "Corrupted type of null type given.", 34);
-		value[35] = '\0';
+		memcpy(value.string, "Corrupted type of null type given.", 34);
+		value.string[35] = '\0';
 
 		NOTA_INFO("Unknown type");
 		break;

@@ -31,6 +31,7 @@ struct NotaRawData {
  */
 typedef enum {
 	NOTA_STRING = 0,
+	NOTA_BOOL,
 	NOTA_NULL = -1,
 } NotaType;
 
@@ -44,7 +45,12 @@ typedef char NotaName[NOTA_MAX_SYMBOL_LENGTH];
  *
  * @note This may change in the future to suport more types.
  */
-typedef char NotaValue[NOTA_MAX_SYMBOL_LENGTH];
+typedef union NotaValue NotaValue;
+
+union NotaValue {
+	char string[NOTA_MAX_SYMBOL_LENGTH];
+	bool boolean;
+};
 
 /**
  * @brief Struct that reprecents the name-value pair of a centene and his type.

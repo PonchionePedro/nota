@@ -24,18 +24,12 @@ const char *_nota_type_literal(const NotaType type)
 
 size_t _nota_format_value_length(const NotaValue value, const NotaType type)
 {
-	NOTA_WARNING_NULL(value);
-
-	if (value == NULL) {
-		return 0;
-	}
-
 	size_t length = 0;
 
 	switch (type) {
 
 	case NOTA_STRING:
-		length = strnlen(value, NOTA_MAX_SYMBOL_LENGTH);
+		length = strnlen(value.string, NOTA_MAX_SYMBOL_LENGTH);
 		break;
 
 	default:
