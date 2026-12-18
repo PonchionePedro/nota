@@ -1,7 +1,10 @@
 #ifndef NOTA_HASH
 #define NOTA_HASH
 
+#include <stdbool.h>
 #include <stdint.h>
+
+#include "nota_types.h"
 
 /**
  * @brief 32-bit FNV-1 and FNV-1a non-zero initial basis.
@@ -34,5 +37,37 @@ uint32_t fnv_32a_str(const char *string, uint32_t hash_value);
  * @param key A string value.
  */
 uint32_t nota_hash(const char *key);
+
+/**
+ * @brief Compare tow NotaNames, stop if find a '\0'.
+ *
+ * @param a NotaName value.
+ * @param b NotaName value.
+ * @param n Limit of the serch.
+ *
+ * @return True if a and b are equal.
+ */
+bool nota_name_compare(const NotaName a, const NotaName b, size_t n);
+
+/**
+ * @brief Set a hash value in the hash table of nota.
+ *
+ * @param nota Nota_t instance allocated for the user.
+ * @param key String (name of the value).
+ * @param value_index Index of the value on the `_data` field.
+ */
+void nota_hash_set(Nota_t *nota, const char *key, size_t value_index);
+
+/**
+ * @brief Set a hash value in the hash table of nota.
+ *
+ * @param nota Nota_t instance allocated for the user.
+ * @param key String (name of the value).
+ *
+ * @return The index of the value on the `_data` field.
+ *
+ * @note Hash colition system fails on index (NOTA_MAX_SYMBOL_LENGTH - 1).
+ */
+size_t nota_hash_get(Nota_t *nota, const char *key);
 
 #endif /* NOTA_HASH */

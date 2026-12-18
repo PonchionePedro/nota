@@ -1,4 +1,10 @@
+#include <stdbool.h>
+#include <string.h>
+
+#include "constants.h"
 #include "nota_hash.h"
+#include "nota_log.h"
+#include "nota_types.h"
 
 uint32_t fnv_32a_str(const char *string, uint32_t hash_value)
 {
@@ -15,4 +21,86 @@ uint32_t fnv_32a_str(const char *string, uint32_t hash_value)
 uint32_t nota_hash(const char *key)
 {
 	return fnv_32a_str(key, FNV1_32_INIT);
+}
+
+bool nota_name_compare(const NotaName a, const NotaName b, size_t n)
+{
+	NOTA_WARNING_NULL(a);
+	NOTA_WARNING_NULL(b);
+
+	if (a == NULL || b == NULL) {
+		return false;
+	}
+
+	bool equal = false;
+
+	for (size_t i = 0; i < n; i++) {
+
+		char c_a = a[i];
+		char c_b = b[i];
+
+		if (c_a == '\0' || c_b == '\0') {
+			break;
+		}
+
+		equal = c_a == c_b;
+	}
+
+	return equal;
+}
+
+void nota_hash_set(Nota_t *nota, const char *key, size_t value_index)
+{
+	NOTA_WARNING_NULL(nota);
+	NOTA_WARNING_NULL(key);
+
+	if (nota == NULL || key == NULL) {
+		return;
+	}
+
+	uint32_t hash = nota_hash(key);
+	size_t index = hash % NOTA_MAX_CENTENCES;
+
+	while (nota->hash_table[index].used) {
+
+		index++;
+
+		if (index >= NOTA_MAX_CENTENCES) {
+			return;
+		}
+	}
+
+	nota->hash_table[index].index = value_index;
+	nota->hash_table[index].used = true;
+
+	NOTA_INFO("Hash index seted successfully.");
+}
+
+size_t nota_hash_get(Nota_t *nota, const char *key)
+{
+	NOTA_WARNING_NULL(nota);
+	NOTA_WARNING_NULL(key);
+
+	if (nota == NULL || key == NULL) {
+		return 0;
+	}
+
+	uint32_t hash = nota_hash(key);
+	size_t index = hash % NOTA_MAX_CENTENCES;
+
+	NotaName name = { 0 };
+	memcpy(name, key, strnlen(key, NOTA_MAX_SYMBOL_LENGTH));
+
+	while (!nota_name_compare(nota->_data[nota->hash_table[index].index].name, name, NOTA_MAX_SYMBOL_LENGTH)) {
+
+		index++;
+
+		if (index >= NOTA_MAX_CENTENCES) {
+			return 0;
+		}
+	}
+
+	NOTA_INFO("Hash index got successfully.");
+
+	return nota->hash_table[index].index;
 }

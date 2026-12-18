@@ -1,7 +1,7 @@
 #ifndef NOTA_TYPES
 #define NOTA_TYPES
 
-#include <stddef.h>
+#include <stdbool.h>
 
 #include "constants.h"
 
@@ -73,6 +73,14 @@ union NotaFileBuffer {
 };
 
 /**
+ * @brief Helper pair of data.
+ */
+struct NotaHashValue {
+	size_t index;
+	bool used;
+};
+
+/**
  * @brief User interface to using nota.
  */
 typedef struct Nota Nota_t;
@@ -81,7 +89,8 @@ struct Nota {
 	char name[NOTA_MAX_ARCHIVE_NAME_LENGTH]; // Name of the file
 	NotaData _data[NOTA_MAX_CENTENCES]; // Centences translated.
 	size_t _data_count; // Count of centences.
-	union NotaFileBuffer file; // Buffer to hold the file
+	union NotaFileBuffer file; // Buffer to hold the file.
+	struct NotaHashValue hash_table[NOTA_MAX_CENTENCES]; // hash table of the NotaData values.
 };
 
 #endif /* NOTA_TYPES */
