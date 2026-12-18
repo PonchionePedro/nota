@@ -50,6 +50,15 @@ uint32_t nota_hash(const char *key);
 bool nota_name_compare(const NotaName a, const NotaName b, size_t n);
 
 /**
+ * @brief Checks if `name` is into the `_data` field.
+ *
+ * @param name String value.
+ *
+ * @return True if name is alrready used.
+ */
+bool nota_name_duplicate(Nota_t *nota, const char *name);
+
+/**
  * @brief Set a hash value in the hash table of nota.
  *
  * @param nota Nota_t instance allocated for the user.

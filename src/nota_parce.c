@@ -144,6 +144,13 @@ void nota_parce_file(Nota_t *nota, const char *file)
 
 		next = nota_parce_centence((file + seek), &temporal_raw_data, &seek);
 
+		bool duplicate = nota_name_duplicate(nota, temporal_raw_data.name);
+
+		if (duplicate) {
+			NOTA_INFO("Name duplicate, cant parce the data");
+			return;
+		}
+
 		nota_data_write(&nota->_data[i], &temporal_raw_data);
 		nota_hash_set(nota, nota->_data[i].name, i);
 

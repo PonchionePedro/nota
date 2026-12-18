@@ -137,6 +137,13 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value)
 		return;
 	}
 
+	bool duplicate = nota_name_duplicate(nota, name);
+
+	if (duplicate) {
+		NOTA_INFO("Name duplicate, cant add the string");
+		return;
+	}
+
 	size_t name_length = strnlen(name, NOTA_MAX_SYMBOL_LENGTH);
 	NOTA_WARNING_IF(name_length > 0);
 

@@ -49,6 +49,24 @@ bool nota_name_compare(const NotaName a, const NotaName b, size_t n)
 	return equal;
 }
 
+bool nota_name_duplicate(Nota_t *nota, const char *name)
+{
+	NotaName name_buffer = { 0 };
+	size_t name_length = strnlen(name, NOTA_MAX_SYMBOL_LENGTH);
+
+	memcpy(name_buffer, name, name_length);
+	name_buffer[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+
+	for (size_t i = 0; i < nota->_data_count; i++) {
+
+		if (nota_name_compare(nota->_data[i].name, name, NOTA_MAX_SYMBOL_LENGTH)) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void nota_hash_set(Nota_t *nota, const char *key, size_t value_index)
 {
 	NOTA_WARNING_NULL(nota);

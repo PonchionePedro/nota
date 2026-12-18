@@ -6,7 +6,7 @@ This is a basic **Nota** file that holds the value `"Hello World!"` under the ke
 
 ```text
 ================================================================
-                    nota hello_world v 0.3.0
+                    nota hello_world v 0.3.2
 ================================================================
 
 * message (String)
