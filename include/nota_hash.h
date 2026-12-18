@@ -68,6 +68,6 @@ void nota_hash_set(Nota_t *nota, const char *key, size_t value_index);
  *
  * @note Hash colition system fails on index (NOTA_MAX_SYMBOL_LENGTH - 1).
  */
-size_t nota_hash_get(Nota_t *nota, const char *key);
+size_t nota_hash_get(const Nota_t *nota, const char *key);
 
 #endif /* NOTA_HASH */

@@ -21,7 +21,7 @@ size_t nota_raw_file_length(FILE *rawfile);
  *
  * @return A Buffer whit the content of the file.
  */
-char *nota_raw_file_read_alloc(char *path, size_t *size);
+char *nota_raw_file_read_alloc(const char *path, size_t *size);
 
 /**
  * @brief Frees the memory allocated for the function `nota_raw_file_read_alloc`.
@@ -37,6 +37,6 @@ void nota_raw_file_read_free(char **buffer);
  * @param data Data to write on the character buffer.
  * @param size Size of the character buffer.
  */
-void nota_raw_file_write(char *path, const char *data, size_t size);
+void nota_raw_file_write(const char *path, const char *data, size_t size);
 
 #endif /** NOTA_RAW_FILE */

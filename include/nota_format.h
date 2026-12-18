@@ -15,7 +15,7 @@
  *
  * @note It doesnt reset length at 0.
  */
-void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length);
+void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, size_t offset, size_t *length);
 
 /**
  * @brief Overwrites the memory neded to hold, the body of the file.
@@ -27,7 +27,7 @@ void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t
  *
  * @note It doesnt reset length at 0.
  */
-void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length);
+void nota_format_body_write(union NotaFileBuffer *buffer, const NotaData *data, size_t centences, size_t *length);
 
 /**
  * @brief Overwrites the memory neded to hold, the heder of the file.
@@ -35,7 +35,7 @@ void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t
  * @param buffer The buffer of a Nota_t.
  * @param nota Nota_t instance allocated for the user.
  */
-void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota);
+void nota_format_heder_write(union NotaFileBuffer *buffer, const Nota_t *nota);
 
 /**
  * @brief Overwrites the memory neded to hold, a nota file.

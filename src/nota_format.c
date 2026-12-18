@@ -10,7 +10,7 @@
 
 #define NOTA_FORMAT_CENTENCE_MAX_LENGTH 16
 
-const char *_nota_type_literal(NotaType type)
+const char *_nota_type_literal(const NotaType type)
 {
 	switch (type) {
 
@@ -22,7 +22,7 @@ const char *_nota_type_literal(NotaType type)
 	}
 }
 
-size_t _nota_format_value_length(NotaValue value, NotaType type)
+size_t _nota_format_value_length(const NotaValue value, const NotaType type)
 {
 	NOTA_WARNING_NULL(value);
 
@@ -45,7 +45,7 @@ size_t _nota_format_value_length(NotaValue value, NotaType type)
 	return length;
 }
 
-const char *_nota_format_type(NotaType type)
+const char *_nota_format_type(const NotaType type)
 {
 	switch (type) {
 
@@ -57,7 +57,7 @@ const char *_nota_format_type(NotaType type)
 	}
 }
 
-void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t offset, size_t *length)
+void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, size_t offset, size_t *length)
 {
 
 	NOTA_WARNING_NULL(data);
@@ -93,7 +93,7 @@ void nota_format_data_write(union NotaFileBuffer *buffer, NotaData *data, size_t
 	NOTA_INFO("Data format overwritten succssesfully");
 }
 
-void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t centences, size_t *length)
+void nota_format_body_write(union NotaFileBuffer *buffer, const NotaData *data, size_t centences, size_t *length)
 {
 	NOTA_WARNING_NULL(data);
 	NOTA_WARNING_IF(centences > 0);
@@ -114,7 +114,7 @@ void nota_format_body_write(union NotaFileBuffer *buffer, NotaData *data, size_t
 	NOTA_INFO("Body format overwritten succssesfully");
 }
 
-void nota_format_heder_write(union NotaFileBuffer *buffer, Nota_t *nota)
+void nota_format_heder_write(union NotaFileBuffer *buffer, const Nota_t *nota)
 {
 	NOTA_WARNING_NULL(buffer);
 	NOTA_WARNING_NULL(nota);

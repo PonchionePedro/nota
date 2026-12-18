@@ -6,12 +6,12 @@
 #include "nota_log.h"
 #include "nota_types.h"
 
-static inline bool _raw_type_compare(NotaRawType rawtype, const char *type_lieral)
+static inline bool _raw_type_compare(const NotaRawType rawtype, const char *type_lieral)
 {
 	return strncmp(rawtype, type_lieral, NOTA_MAX_TYPE_LENGTH) == 0;
 }
 
-NotaType nota_data_type(NotaRawType rawtype)
+NotaType nota_data_type(const NotaRawType rawtype)
 {
 	if (_raw_type_compare(rawtype, "String")) {
 		return NOTA_STRING;
@@ -20,7 +20,7 @@ NotaType nota_data_type(NotaRawType rawtype)
 	}
 }
 
-void nota_data_value(NotaValue value, NotaRawSymbol rawvalue, NotaType type)
+void nota_data_value(NotaValue value, const NotaRawSymbol rawvalue, const NotaType type)
 {
 	NOTA_WARNING_NULL(value);
 	NOTA_WARNING_NULL(rawvalue);
@@ -47,7 +47,7 @@ void nota_data_value(NotaValue value, NotaRawSymbol rawvalue, NotaType type)
 	}
 }
 
-void nota_data_write(NotaData *data, NotaRawData *rawdata)
+void nota_data_write(NotaData *data, const NotaRawData *rawdata)
 {
 	NOTA_WARNING_NULL(data);
 	NOTA_WARNING_NULL(rawdata);

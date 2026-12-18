@@ -76,7 +76,7 @@ void nota_hash_set(Nota_t *nota, const char *key, size_t value_index)
 	NOTA_INFO("Hash index seted successfully");
 }
 
-size_t nota_hash_get(Nota_t *nota, const char *key)
+size_t nota_hash_get(const Nota_t *nota, const char *key)
 {
 	NOTA_WARNING_NULL(nota);
 	NOTA_WARNING_NULL(key);

@@ -27,7 +27,7 @@ size_t nota_raw_file_length(FILE *rawfile)
 	return (size_t)size;
 }
 
-char *nota_raw_file_read_alloc(char *path, size_t *size)
+char *nota_raw_file_read_alloc(const char *path, size_t *size)
 {
 	NOTA_WARNING_NULL(path);
 	NOTA_WARNING_NULL(size);
@@ -78,7 +78,7 @@ void nota_raw_file_read_free(char **buffer)
 	*buffer = NULL;
 }
 
-void nota_raw_file_write(char *path, const char *data, size_t size)
+void nota_raw_file_write(const char *path, const char *data, size_t size)
 {
 	NOTA_WARNING_NULL(path);
 	NOTA_WARNING_NULL(data);
