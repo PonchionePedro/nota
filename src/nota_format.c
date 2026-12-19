@@ -72,9 +72,7 @@ const char *_nota_format_type(const NotaValue value, const NotaType type)
 
 void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, size_t offset, size_t *length)
 {
-
 	NOTA_WARNING_NULL(data);
-	NOTA_WARNING_IF(NOTA_NULL != data->type);
 
 	if (data == NULL || data->type == NOTA_NULL) {
 		return;
