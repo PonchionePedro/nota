@@ -51,6 +51,13 @@ bool nota_name_compare(const NotaName a, const NotaName b, size_t n)
 
 bool nota_name_duplicate(Nota_t *nota, const char *name)
 {
+	NOTA_WARNING_NULL(nota);
+	NOTA_WARNING_NULL(name);
+
+	if (nota == NULL || name == NULL) {
+		return false;
+	}
+
 	NotaName name_buffer = { 0 };
 	size_t name_length = strnlen(name, NOTA_MAX_SYMBOL_LENGTH);
 
@@ -59,7 +66,7 @@ bool nota_name_duplicate(Nota_t *nota, const char *name)
 
 	for (size_t i = 0; i < nota->_data_count; i++) {
 
-		if (nota_name_compare(nota->_data[i].name, name, NOTA_MAX_SYMBOL_LENGTH)) {
+		if (nota_name_compare(nota->_data[i].name, name_buffer, NOTA_MAX_SYMBOL_LENGTH)) {
 			return true;
 		}
 	}

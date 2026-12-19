@@ -17,6 +17,9 @@ const char *_nota_type_literal(const NotaType type)
 	case NOTA_STRING:
 		return "String";
 
+	case NOTA_BOOL:
+		return "Boolean";
+
 	default:
 		return NULL;
 	}
@@ -32,6 +35,14 @@ size_t _nota_format_value_length(const NotaValue value, const NotaType type)
 		length = strnlen(value.string, NOTA_MAX_SYMBOL_LENGTH);
 		break;
 
+	case NOTA_BOOL:
+
+		if (value.boolean) {
+			return 4;
+		} else {
+			return 5;
+		}
+
 	default:
 		break;
 	}
@@ -39,12 +50,20 @@ size_t _nota_format_value_length(const NotaValue value, const NotaType type)
 	return length;
 }
 
-const char *_nota_format_type(const NotaType type)
+const char *_nota_format_type(const NotaValue value, const NotaType type)
 {
 	switch (type) {
 
 	case NOTA_STRING:
 		return "* %s (%s)\n\"%s\"\n\n";
+
+	case NOTA_BOOL:
+
+		if (value.boolean) {
+			return "* %s (%s)\ntrue\n\n";
+		} else {
+			return "* %s (%s)\nfalse\n\n";
+		}
 
 	default:
 		return NULL;
@@ -61,7 +80,7 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 		return;
 	}
 
-	const char *format = _nota_format_type(data->type);
+	const char *format = _nota_format_type(data->value, data->type);
 	NOTA_WARNING_NULL(format);
 
 	if (format == NULL) {
@@ -82,7 +101,8 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 
 	size_t format_length = format_centence_length + length_name + length_type + length_value;
 
-	*length = snprintf((buffer->named.body + offset), format_length, format, data->name, TYPE_LITERAL, data->value);
+	*length = snprintf(
+		(buffer->named.body + offset), format_length, format, data->name, TYPE_LITERAL, data->value.string);
 
 	NOTA_INFO("Data format overwritten succssesfully");
 }

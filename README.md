@@ -28,13 +28,13 @@ clang -std=c99 main.c libs/nota/src/nota.c -Ilibs/nota/include -O2 -o app
 - To compile an example directly from the nota folder you can use.
 
 ```sh
-clang -std=c99 examples/load/main.c src/nota.c -Iinclude -O3 -o example_load   
+clang -std=c99 examples/bacic/load/main.c src/nota.c -Iinclude -O3 -o example_load   
 ```
 
 - Also you can disable logs whit the `-DNOTA_DISABLE_LOGS` flag.
 
 ```sh
-clang -std=c99 examples/write/main.c src/nota.c -Iinclude -DNOTA_DISABLE_LOGS -O3 -o example_write
+clang -std=c99 examples/bacic/write/main.c src/nota.c -Iinclude -DNOTA_DISABLE_LOGS -O3 -o example_write
 ```
 
 ## Extra Details

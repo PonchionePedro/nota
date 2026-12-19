@@ -2,6 +2,8 @@
 #include <stddef.h>
 #include <string.h>
 
+#include <stdio.h>
+
 #include "constants.h"
 #include "nota_data.h"
 #include "nota_hash.h"
@@ -64,7 +66,7 @@ bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek
 			}
 
 			memcpy(buffer->name, cursor, length - 2);
-			buffer->name[length - 1] = '\0';
+			buffer->name[length - 2] = '\0';
 
 			cursor = c + 1;
 			length = 0;

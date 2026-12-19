@@ -11,16 +11,31 @@ static inline bool _raw_type_compare(const NotaRawType rawtype, const char *type
 	return strncmp(rawtype, type_lieral, NOTA_MAX_TYPE_LENGTH) == 0;
 }
 
+static inline bool _raw_string_compare(const NotaRawType rawtype, const char *string)
+{
+	return strncmp(rawtype, string, NOTA_MAX_SYMBOL_LENGTH) == 0;
+}
+
 NotaType nota_data_type(const NotaRawType rawtype)
 {
 	if (_raw_type_compare(rawtype, "String")) {
 		return NOTA_STRING;
+	} else if (_raw_type_compare(rawtype, "Boolean")) {
+		return NOTA_BOOL;
 	} else {
 		return NOTA_NULL;
 	}
 }
 
-void nota_data_value(NotaValue value, const NotaRawSymbol rawvalue, const NotaType type)
+void _fail_value(NotaValue *value)
+{
+	memcpy(value->string, "Corrupted type of null type given.", 34);
+	value->string[35] = '\0';
+
+	NOTA_INFO("Unknown type");
+}
+
+void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaType type)
 {
 	NOTA_WARNING_NULL(rawvalue);
 
@@ -31,17 +46,35 @@ void nota_data_value(NotaValue value, const NotaRawSymbol rawvalue, const NotaTy
 	switch (type) {
 
 	case NOTA_STRING:
-		memcpy(value.string, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
-		value.string[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+		memcpy(value->string, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
+		value->string[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
 
 		NOTA_INFO("String loaded");
 		break;
 
-	default:
-		memcpy(value.string, "Corrupted type of null type given.", 34);
-		value.string[35] = '\0';
+	case NOTA_BOOL:
 
-		NOTA_INFO("Unknown type");
+		if (_raw_string_compare(rawvalue, "true")) {
+
+			value->boolean = true;
+
+			NOTA_INFO("Boolean [true] loaded");
+			break;
+
+		} else if (_raw_string_compare(rawvalue, "false")) {
+
+			value->boolean = false;
+
+			NOTA_INFO("Boolean [false] loaded");
+			break;
+
+		} else {
+			_fail_value(value);
+			break;
+		}
+
+	default:
+		_fail_value(value);
 		break;
 	}
 }
@@ -59,7 +92,7 @@ void nota_data_write(NotaData *data, const NotaRawData *rawdata)
 	data->name[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
 
 	data->type = nota_data_type(rawdata->type);
-	nota_data_value(data->value, rawdata->value, data->type);
+	nota_data_value(&data->value, rawdata->value, data->type);
 
 	NOTA_INFO("Data overwritten successfully");
 }

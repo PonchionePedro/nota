@@ -5,7 +5,7 @@
 
 int main(void)
 {
-	const char *path = "examples/files";
+	const char *path = "examples/bacic";
 
 	Nota_t nota;
 
@@ -18,7 +18,7 @@ int main(void)
 		return 1;
 	}
 
-	printf("message: %s\n", (char *)message);
+	printf("message: %s\n", message->string);
 
 	nota_relese(&nota);
 

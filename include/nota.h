@@ -50,6 +50,15 @@ void nota_write(Nota_t *nota, const char *path);
 void nota_add_string(Nota_t *nota, const char *name, const char *value);
 
 /**
+ * @brief Add an Boolean centence to the file.
+ *
+ * @param nota Nota_t instance allocated for the user
+ * @param name Tag or name to find the data.
+ * @param value Boolean value of the data.
+ */
+void nota_add_boolean(Nota_t *nota, const char *name, bool value);
+
+/**
  * @brief Get The value corresponding to the name.
  *
  * @param nota Nota_t instance allocated for the user

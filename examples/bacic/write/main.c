@@ -4,7 +4,7 @@
 
 int main(void)
 {
-	const char *path = "examples/files";
+	const char *path = "examples/bacic";
 
 	Nota_t nota;
 
@@ -16,7 +16,7 @@ int main(void)
 
 	nota_relese(&nota);
 
-	printf("Flie bulid see the results on `examples/files/hello_world.nota`\n");
+	printf("Flie bulid see the results on `examples/bacic/hello_world.nota`\n");
 
 	return 0;
 }
