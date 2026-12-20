@@ -11,9 +11,9 @@ static inline bool _raw_type_compare(const NotaRawType rawtype, const char *type
 	return strncmp(rawtype, type_lieral, NOTA_MAX_TYPE_LENGTH) == 0;
 }
 
-static inline bool _raw_string_compare(const NotaRawType rawtype, const char *string)
+static inline bool _raw_string_compare(const NotaRawSymbol rawvalue, const char *string, size_t n)
 {
-	return strncmp(rawtype, string, NOTA_MAX_SYMBOL_LENGTH) == 0;
+	return strncmp(rawvalue, string, n) == 0;
 }
 
 NotaType nota_data_type(const NotaRawType rawtype)
@@ -32,7 +32,7 @@ void _fail_value(NotaValue *value)
 	memcpy(value->string, "Corrupted type of null type given.", 34);
 	value->string[35] = '\0';
 
-	NOTA_INFO("Unknown type");
+	NOTA_INFO("Unknown type or corrupted value");
 }
 
 void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaType type)
@@ -54,14 +54,14 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 
 	case NOTA_BOOL:
 
-		if (_raw_string_compare(rawvalue, "true")) {
+		if (_raw_string_compare(rawvalue, "true", 4)) {
 
 			value->boolean = true;
 
 			NOTA_INFO("Boolean [true] loaded");
 			break;
 
-		} else if (_raw_string_compare(rawvalue, "false")) {
+		} else if (_raw_string_compare(rawvalue, "false", 5)) {
 
 			value->boolean = false;
 
@@ -69,6 +69,7 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 			break;
 
 		} else {
+			NOTA_INFO("Boolean fail to load");
 			_fail_value(value);
 			break;
 		}

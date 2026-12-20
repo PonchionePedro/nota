@@ -1,6 +1,8 @@
 #include <stdbool.h>
 #include <string.h>
 
+#include <stdio.h>
+
 #include "constants.h"
 #include "nota_hash.h"
 #include "nota_log.h"
@@ -101,7 +103,7 @@ void nota_hash_set(Nota_t *nota, const char *key, size_t value_index)
 	NOTA_INFO("Hash index seted successfully");
 }
 
-size_t nota_hash_get(const Nota_t *nota, const char *key)
+bool nota_hash_get(const Nota_t *nota, const char *key, size_t *index)
 {
 	NOTA_WARNING_NULL(nota);
 	NOTA_WARNING_NULL(key);
@@ -111,21 +113,28 @@ size_t nota_hash_get(const Nota_t *nota, const char *key)
 	}
 
 	uint32_t hash = nota_hash(key);
-	size_t index = hash % NOTA_MAX_CENTENCES;
+	size_t index_hash = hash % NOTA_MAX_CENTENCES;
 
 	NotaName name = { 0 };
 	memcpy(name, key, strnlen(key, NOTA_MAX_SYMBOL_LENGTH));
 
-	while (!nota_name_compare(nota->_data[nota->hash_table[index].index].name, name, NOTA_MAX_SYMBOL_LENGTH)) {
+	if (!nota->hash_table[index_hash].used) {
+		*index = 0;
+		return false;
+	}
 
-		index++;
+	while (!nota_name_compare(nota->_data[nota->hash_table[index_hash].index].name, name, NOTA_MAX_SYMBOL_LENGTH)) {
 
-		if (index >= NOTA_MAX_CENTENCES) {
-			return 0;
+		index_hash++;
+
+		if (index_hash >= NOTA_MAX_CENTENCES) {
+			*index = 0;
+			return false;
 		}
 	}
 
 	NOTA_INFO("Hash index got successfully");
 
-	return nota->hash_table[index].index;
+	*index = nota->hash_table[index_hash].index;
+	return true;
 }

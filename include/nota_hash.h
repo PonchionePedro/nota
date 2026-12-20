@@ -39,7 +39,7 @@ uint32_t fnv_32a_str(const char *string, uint32_t hash_value);
 uint32_t nota_hash(const char *key);
 
 /**
- * @brief Compare tow NotaNames, stop if find a '\0'.
+ * @brief Compare two non-empty NotaNames, stop if find a '\0'.
  *
  * @param a NotaName value.
  * @param b NotaName value.
@@ -72,11 +72,12 @@ void nota_hash_set(Nota_t *nota, const char *key, size_t value_index);
  *
  * @param nota Nota_t instance allocated for the user.
  * @param key String (name of the value).
+ * @param index The index of the value on the `_data` field.
  *
- * @return The index of the value on the `_data` field.
+ * @return True if got a value.
  *
  * @note Hash colition system fails on index (NOTA_MAX_SYMBOL_LENGTH - 1).
  */
-size_t nota_hash_get(const Nota_t *nota, const char *key);
+bool nota_hash_get(const Nota_t *nota, const char *key, size_t *index);
 
 #endif /* NOTA_HASH */

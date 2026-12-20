@@ -48,7 +48,11 @@ void nota_initialize(Nota_t *nota, const char *name)
 
 	memset(nota->name, '\0', sizeof(nota->name));
 	memset(nota->file.buffer, '\0', sizeof(nota->file.buffer));
-	memset(nota->_data, 0, sizeof(nota->_data));
+	for (size_t i = 0; i < NOTA_MAX_CENTENCES; i++) {
+		memset(nota->_data[i].name, '\0', sizeof(NotaName));
+		memset(&nota->_data[i].type, -1, sizeof(NotaType));
+	}
+
 	nota->_data_count = 0;
 
 	size_t length = strnlen(name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
@@ -214,7 +218,11 @@ NotaValue *nota_value(Nota_t *nota, const char *name)
 		return NULL;
 	}
 
-	size_t index = nota_hash_get(nota, name);
+	size_t index = 0;
+
+	if (!nota_hash_get(nota, name, &index)) {
+		return NULL;
+	}
 
 	return &nota->_data[index].value;
 }
