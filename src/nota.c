@@ -186,7 +186,7 @@ void nota_add_boolean(Nota_t *nota, const char *name, bool value)
 	bool duplicate = nota_name_duplicate(nota, name);
 
 	if (duplicate) {
-		NOTA_INFO("Name duplicate, cant add the string");
+		NOTA_INFO("Name duplicate, cant add the boolean");
 		return;
 	}
 
@@ -203,6 +203,41 @@ void nota_add_boolean(Nota_t *nota, const char *name, bool value)
 	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
 
 	nota->_data[nota->_data_count].value.boolean = value;
+
+	nota_hash_set(nota, name, nota->_data_count);
+
+	nota->_data_count++;
+}
+
+void nota_add_integer(Nota_t *nota, const char *name, int value)
+{
+	NOTA_WARNING_NULL(nota);
+	NOTA_WARNING_NULL(name);
+
+	if (nota == NULL || name == NULL) {
+		return;
+	}
+
+	bool duplicate = nota_name_duplicate(nota, name);
+
+	if (duplicate) {
+		NOTA_INFO("Name duplicate, cant add the integer");
+		return;
+	}
+
+	size_t name_length = strnlen(name, NOTA_MAX_SYMBOL_LENGTH);
+	NOTA_WARNING_IF(name_length > 0);
+
+	if (name_length < 0) {
+		return;
+	}
+
+	nota->_data[nota->_data_count].type = NOTA_INTEGER;
+
+	memcpy(nota->_data[nota->_data_count].name, name, name_length);
+	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
+
+	nota->_data[nota->_data_count].value.integer = value;
 
 	nota_hash_set(nota, name, nota->_data_count);
 

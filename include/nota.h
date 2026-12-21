@@ -61,6 +61,15 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value);
 void nota_add_boolean(Nota_t *nota, const char *name, bool value);
 
 /**
+ * @brief Add an Integer centence to the file.
+ *
+ * @param nota Nota_t instance allocated for the user
+ * @param name Tag or name to find the data.
+ * @param value Integer value of the data.
+ */
+void nota_add_integer(Nota_t *nota, const char *name, int value);
+
+/**
  * @brief Get The value corresponding to the name.
  *
  * @param nota Nota_t instance allocated for the user
