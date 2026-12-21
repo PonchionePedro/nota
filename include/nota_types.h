@@ -71,7 +71,7 @@ struct NotaData {
  */
 union NotaFileBuffer {
 	struct {
-		char top_separator[NOTA_FORMAT_SPACE]; // A stetic separator pound the heder.
+		char top_separator[NOTA_FORMAT_SPACE]; // A stetic separator above the heder.
 		char heder[NOTA_FORMAT_SPACE]; // File name & nota vertion.
 		char middle_separator[NOTA_FORMAT_SPACE]; // A stetic separator under the heder.
 		char jump; // Maxwell jump!
