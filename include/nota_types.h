@@ -2,6 +2,7 @@
 #define NOTA_TYPES
 
 #include <stdbool.h>
+#include <stddef.h>
 
 #include "constants.h"
 
@@ -32,6 +33,7 @@ struct NotaRawData {
 typedef enum {
 	NOTA_STRING = 0,
 	NOTA_BOOL,
+	NOTA_INTEGER,
 	NOTA_NULL = -1,
 } NotaType;
 
@@ -50,6 +52,7 @@ typedef union NotaValue NotaValue;
 union NotaValue {
 	char string[NOTA_MAX_SYMBOL_LENGTH];
 	bool boolean;
+	int integer;
 };
 
 /**

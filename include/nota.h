@@ -46,6 +46,8 @@ void nota_write(Nota_t *nota, const char *path);
  * @param nota Nota_t instance allocated for the user
  * @param name Tag or name to find the data.
  * @param value String value of the data.
+ *
+ * @warning Using the charcters '*', '(', ')' may cause parsing errors.
  */
 void nota_add_string(Nota_t *nota, const char *name, const char *value);
 

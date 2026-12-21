@@ -38,7 +38,7 @@
 /**
  * @brief Max Length of a nota centence.
  */
-#define NOTA_MAX_CENTENCE_LENGTH (NOTA_MAX_SYMBOL_LENGTH + NOTA_MAX_TYPE_LENGTH + NOTA_MAX_SYMBOL_LENGTH + 8)
+#define NOTA_MAX_CENTENCE_LENGTH (NOTA_MAX_SYMBOL_LENGTH + NOTA_MAX_TYPE_LENGTH + NOTA_MAX_SYMBOL_LENGTH + 10)
 
 /**
  * @brief Max Length of the body of the file.

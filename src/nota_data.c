@@ -22,6 +22,8 @@ NotaType nota_data_type(const NotaRawType rawtype)
 		return NOTA_STRING;
 	} else if (_raw_type_compare(rawtype, "Boolean")) {
 		return NOTA_BOOL;
+	} else if (_raw_type_compare(rawtype, "Integer")) {
+		return NOTA_INTEGER;
 	} else {
 		return NOTA_NULL;
 	}
@@ -65,9 +67,10 @@ void _fail_value(NotaValue *value)
 
 void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaType type)
 {
+	NOTA_WARNING_NULL(value);
 	NOTA_WARNING_NULL(rawvalue);
 
-	if (rawvalue == NULL) {
+	if (value == NULL || rawvalue == NULL) {
 		return;
 	}
 
@@ -101,6 +104,11 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 			_fail_value(value);
 			break;
 		}
+
+	case NOTA_INTEGER:
+		value->integer = nota_string_to_integer(rawvalue);
+		NOTA_INFO("Integer loaded");
+		break;
 
 	default:
 		_fail_value(value);

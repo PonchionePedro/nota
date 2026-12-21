@@ -20,34 +20,12 @@ const char *_nota_type_literal(const NotaType type)
 	case NOTA_BOOL:
 		return "Boolean";
 
+	case NOTA_INTEGER:
+		return "Integer";
+
 	default:
 		return NULL;
 	}
-}
-
-size_t _nota_format_value_length(const NotaValue value, const NotaType type)
-{
-	size_t length = 0;
-
-	switch (type) {
-
-	case NOTA_STRING:
-		length = strnlen(value.string, NOTA_MAX_SYMBOL_LENGTH);
-		break;
-
-	case NOTA_BOOL:
-
-		if (value.boolean) {
-			return 4;
-		} else {
-			return 5;
-		}
-
-	default:
-		break;
-	}
-
-	return length;
 }
 
 const char *_nota_format_type(const NotaValue value, const NotaType type)
@@ -64,6 +42,9 @@ const char *_nota_format_type(const NotaValue value, const NotaType type)
 		} else {
 			return "* %s (%s)\nfalse\n\n";
 		}
+
+	case NOTA_INTEGER:
+		return "* %s (%s)\n%d\n\n";
 
 	default:
 		return NULL;
@@ -92,15 +73,22 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 		return;
 	}
 
-	size_t format_centence_length = strlen(format);
-	size_t length_name = strnlen(data->name, NOTA_MAX_SYMBOL_LENGTH);
-	size_t length_type = strnlen(TYPE_LITERAL, NOTA_MAX_TYPE_LENGTH);
-	size_t length_value = _nota_format_value_length(data->value, data->type);
+	char *format_pointer = buffer->named.body + offset;
 
-	size_t format_length = format_centence_length + length_name + length_type + length_value;
+	if (data->type == NOTA_STRING || data->type == NOTA_NULL) {
 
-	*length = snprintf(
-		(buffer->named.body + offset), format_length, format, data->name, TYPE_LITERAL, data->value.string);
+		*length = snprintf(
+			format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL, data->value.string);
+
+	} else if (data->type == NOTA_BOOL) {
+
+		*length = snprintf(format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL);
+
+	} else if (data->type == NOTA_INTEGER) {
+
+		*length = snprintf(format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL,
+			data->value.integer);
+	}
 
 	NOTA_INFO("Data format overwritten succssesfully");
 }
