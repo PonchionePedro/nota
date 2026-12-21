@@ -27,6 +27,34 @@ NotaType nota_data_type(const NotaRawType rawtype)
 	}
 }
 
+int nota_string_to_integer(const char *string)
+{
+	NOTA_WARNING_NULL(string);
+
+	if (string == NULL) {
+		return 0;
+	}
+
+	size_t length = strnlen(string, NOTA_MAX_SYMBOL_LENGTH);
+	int value = 0;
+	int sign = 1;
+
+	if (string[0] == '-' || string[0] == '+') {
+		if (string[0] == '-') {
+			sign = -1;
+		}
+
+		string++;
+		length--;
+	}
+
+	for (size_t i = 0; (i < length) && (string[i] >= '0') && (string[i] <= '9'); i++) {
+		value = value * 10 + (int)(string[i] - '0');
+	}
+
+	return value * sign;
+}
+
 void _fail_value(NotaValue *value)
 {
 	memcpy(value->string, "Corrupted type of null type given.", 34);

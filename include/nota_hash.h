@@ -13,7 +13,7 @@
  * `chongo <Landon Curt Noll> /\../\` (where `\` are literal ASCII 0x5c characters).
  *
  * @note The FNV-1a initial basis is the same value as FNV-1 by definition.
- * @see http://isthe.com
+ * @see https://github.com/lcn2/fnv/blob/master/fnv.h
  */
 #define FNV1_32_INIT ((uint32_t)0x811c9dc5u)
 
@@ -27,7 +27,7 @@
  * @param hash_value Initial hash seed (use `FNV1_32_INIT`) or a previous hash state for chaining.
  * @return The resulting 32-bit FNV-1a hash value.
  *
- * @see http://isthe.com
+ * @see https://github.com/lcn2/fnv/blob/master/hash_32a.c
  */
 uint32_t fnv_32a_str(const char *string, uint32_t hash_value);
 
