@@ -23,6 +23,9 @@ const char *_nota_type_literal(const NotaType type)
 	case NOTA_INTEGER:
 		return "Integer";
 
+	case NOTA_FLOAT:
+		return "Float";
+
 	default:
 		return NULL;
 	}
@@ -45,6 +48,9 @@ const char *_nota_format_type(const NotaValue value, const NotaType type)
 
 	case NOTA_INTEGER:
 		return "* %s (%s)\n%d\n\n";
+
+	case NOTA_FLOAT:
+		return "* %s (%s)\n%f\n\n";
 
 	default:
 		return NULL;
@@ -88,6 +94,10 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 
 		*length = snprintf(format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL,
 			data->value.Integer);
+	} else if (data->type == NOTA_FLOAT) {
+
+		*length = snprintf(
+			format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL, data->value.Float);
 	}
 
 	NOTA_INFO("Data format overwritten succssesfully");

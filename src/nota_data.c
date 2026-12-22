@@ -24,6 +24,8 @@ NotaType nota_data_type(const NotaRawType rawtype)
 		return NOTA_BOOL;
 	} else if (_raw_type_compare(rawtype, "Integer")) {
 		return NOTA_INTEGER;
+	} else if (_raw_type_compare(rawtype, "Float")) {
+		return NOTA_FLOAT;
 	} else {
 		return NOTA_NULL;
 	}
@@ -224,6 +226,11 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 	case NOTA_INTEGER:
 		value->Integer = nota_string_to_integer(rawvalue);
 		NOTA_INFO("Integer loaded");
+		break;
+
+	case NOTA_FLOAT:
+		value->Float = nota_string_to_float(rawvalue);
+		NOTA_INFO("Float loaded");
 		break;
 
 	default:

@@ -41,7 +41,7 @@ void nota_load(Nota_t *nota, const char *path);
 void nota_write(Nota_t *nota, const char *path);
 
 /**
- * @brief Add an string centence to the file.
+ * @brief Add a string centence to the file.
  *
  * @param nota Nota_t instance allocated for the user
  * @param name Tag or name to find the data.
@@ -52,7 +52,7 @@ void nota_write(Nota_t *nota, const char *path);
 void nota_add_string(Nota_t *nota, const char *name, const char *value);
 
 /**
- * @brief Add an Boolean centence to the file.
+ * @brief Add a Boolean centence to the file.
  *
  * @param nota Nota_t instance allocated for the user
  * @param name Tag or name to find the data.
@@ -68,6 +68,15 @@ void nota_add_boolean(Nota_t *nota, const char *name, bool value);
  * @param value Integer value of the data.
  */
 void nota_add_integer(Nota_t *nota, const char *name, int value);
+
+/**
+ * @brief Add a Float centence to the file.
+ *
+ * @param nota Nota_t instance allocated for the user
+ * @param name Tag or name to find the data.
+ * @param value Float value of the data.
+ */
+void nota_add_float(Nota_t *nota, const char *name, float value);
 
 /**
  * @brief Get The value corresponding to the name.
