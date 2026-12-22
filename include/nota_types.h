@@ -34,6 +34,7 @@ typedef enum {
 	NOTA_STRING = 0,
 	NOTA_BOOL,
 	NOTA_INTEGER,
+	NOTA_FLOAT,
 	NOTA_NULL = -1,
 } NotaType;
 
@@ -53,6 +54,7 @@ union NotaValue {
 	char String[NOTA_MAX_SYMBOL_LENGTH];
 	bool Boolean;
 	int Integer;
+	float Float;
 };
 
 /**
