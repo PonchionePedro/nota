@@ -18,7 +18,7 @@ int main(void)
 		return 1;
 	}
 
-	printf("alive: %s\n", message->boolean ? "true" : "false");
+	printf("alive: %s\n", message->Boolean ? "true" : "false");
 
 	nota_relese(&nota);
 

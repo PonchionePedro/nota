@@ -59,8 +59,8 @@ int nota_string_to_integer(const char *string)
 
 void _fail_value(NotaValue *value)
 {
-	memcpy(value->string, "Corrupted type of null type given.", 34);
-	value->string[35] = '\0';
+	memcpy(value->String, "Corrupted type of null type given.", 34);
+	value->String[35] = '\0';
 
 	NOTA_INFO("Unknown type or corrupted value");
 }
@@ -77,8 +77,8 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 	switch (type) {
 
 	case NOTA_STRING:
-		memcpy(value->string, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
-		value->string[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
+		memcpy(value->String, rawvalue, NOTA_MAX_SYMBOL_LENGTH - 2);
+		value->String[NOTA_MAX_SYMBOL_LENGTH - 1] = '\0';
 
 		NOTA_INFO("String loaded");
 		break;
@@ -87,14 +87,14 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 
 		if (_raw_string_compare(rawvalue, "true", 4)) {
 
-			value->boolean = true;
+			value->Boolean = true;
 
 			NOTA_INFO("Boolean [true] loaded");
 			break;
 
 		} else if (_raw_string_compare(rawvalue, "false", 5)) {
 
-			value->boolean = false;
+			value->Boolean = false;
 
 			NOTA_INFO("Boolean [false] loaded");
 			break;
@@ -106,7 +106,7 @@ void nota_data_value(NotaValue *value, const NotaRawSymbol rawvalue, const NotaT
 		}
 
 	case NOTA_INTEGER:
-		value->integer = nota_string_to_integer(rawvalue);
+		value->Integer = nota_string_to_integer(rawvalue);
 		NOTA_INFO("Integer loaded");
 		break;
 

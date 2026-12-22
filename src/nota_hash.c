@@ -1,8 +1,6 @@
 #include <stdbool.h>
 #include <string.h>
 
-#include <stdio.h>
-
 #include "constants.h"
 #include "nota_hash.h"
 #include "nota_log.h"

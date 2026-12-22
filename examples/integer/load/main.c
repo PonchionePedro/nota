@@ -18,7 +18,7 @@ int main(void)
 		return 1;
 	}
 
-	printf("cicada: %d\n", cicada->integer);
+	printf("cicada: %d\n", cicada->Integer);
 
 	nota_relese(&nota);
 

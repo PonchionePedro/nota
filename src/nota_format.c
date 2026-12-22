@@ -37,7 +37,7 @@ const char *_nota_format_type(const NotaValue value, const NotaType type)
 
 	case NOTA_BOOL:
 
-		if (value.boolean) {
+		if (value.Boolean) {
 			return "* %s (%s)\ntrue\n\n";
 		} else {
 			return "* %s (%s)\nfalse\n\n";
@@ -78,7 +78,7 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 	if (data->type == NOTA_STRING || data->type == NOTA_NULL) {
 
 		*length = snprintf(
-			format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL, data->value.string);
+			format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL, data->value.String);
 
 	} else if (data->type == NOTA_BOOL) {
 
@@ -87,7 +87,7 @@ void nota_format_data_write(union NotaFileBuffer *buffer, const NotaData *data, 
 	} else if (data->type == NOTA_INTEGER) {
 
 		*length = snprintf(format_pointer, NOTA_MAX_CENTENCE_LENGTH, format, data->name, TYPE_LITERAL,
-			data->value.integer);
+			data->value.Integer);
 	}
 
 	NOTA_INFO("Data format overwritten succssesfully");

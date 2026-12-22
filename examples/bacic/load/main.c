@@ -18,7 +18,7 @@ int main(void)
 		return 1;
 	}
 
-	printf("message: %s\n", message->string);
+	printf("message: %s\n", message->String);
 
 	nota_relese(&nota);
 

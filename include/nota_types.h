@@ -50,9 +50,9 @@ typedef char NotaName[NOTA_MAX_SYMBOL_LENGTH];
 typedef union NotaValue NotaValue;
 
 union NotaValue {
-	char string[NOTA_MAX_SYMBOL_LENGTH];
-	bool boolean;
-	int integer;
+	char String[NOTA_MAX_SYMBOL_LENGTH];
+	bool Boolean;
+	int Integer;
 };
 
 /**

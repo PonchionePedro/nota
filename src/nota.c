@@ -166,8 +166,8 @@ void nota_add_string(Nota_t *nota, const char *name, const char *value)
 	memcpy(nota->_data[nota->_data_count].name, name, name_length);
 	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
 
-	memcpy(nota->_data[nota->_data_count].value.string, value, value_length);
-	nota->_data[nota->_data_count].value.string[value_length + 1] = '\0';
+	memcpy(nota->_data[nota->_data_count].value.String, value, value_length);
+	nota->_data[nota->_data_count].value.String[value_length + 1] = '\0';
 
 	nota_hash_set(nota, name, nota->_data_count);
 
@@ -202,7 +202,7 @@ void nota_add_boolean(Nota_t *nota, const char *name, bool value)
 	memcpy(nota->_data[nota->_data_count].name, name, name_length);
 	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
 
-	nota->_data[nota->_data_count].value.boolean = value;
+	nota->_data[nota->_data_count].value.Boolean = value;
 
 	nota_hash_set(nota, name, nota->_data_count);
 
@@ -237,7 +237,7 @@ void nota_add_integer(Nota_t *nota, const char *name, int value)
 	memcpy(nota->_data[nota->_data_count].name, name, name_length);
 	nota->_data[nota->_data_count].name[name_length + 1] = '\0';
 
-	nota->_data[nota->_data_count].value.integer = value;
+	nota->_data[nota->_data_count].value.Integer = value;
 
 	nota_hash_set(nota, name, nota->_data_count);
 

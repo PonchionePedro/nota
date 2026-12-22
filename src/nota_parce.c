@@ -2,8 +2,6 @@
 #include <stddef.h>
 #include <string.h>
 
-#include <stdio.h>
-
 #include "constants.h"
 #include "nota_data.h"
 #include "nota_hash.h"
