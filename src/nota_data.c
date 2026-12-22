@@ -6,9 +6,9 @@
 #include "nota_log.h"
 #include "nota_types.h"
 
-static inline bool _raw_type_compare(const NotaRawType rawtype, const char *type_lieral)
+static inline bool _raw_type_compare(const NotaRawType rawtype, const char *type_lieral, size_t n)
 {
-	return strncmp(rawtype, type_lieral, NOTA_MAX_TYPE_LENGTH) == 0;
+	return strncmp(rawtype, type_lieral, n) == 0;
 }
 
 static inline bool _raw_string_compare(const NotaRawSymbol rawvalue, const char *string, size_t n)
@@ -18,13 +18,13 @@ static inline bool _raw_string_compare(const NotaRawSymbol rawvalue, const char 
 
 NotaType nota_data_type(const NotaRawType rawtype)
 {
-	if (_raw_type_compare(rawtype, "String")) {
+	if (_raw_type_compare(rawtype, "String", 6)) {
 		return NOTA_STRING;
-	} else if (_raw_type_compare(rawtype, "Boolean")) {
+	} else if (_raw_type_compare(rawtype, "Boolean", 7)) {
 		return NOTA_BOOL;
-	} else if (_raw_type_compare(rawtype, "Integer")) {
+	} else if (_raw_type_compare(rawtype, "Integer", 7)) {
 		return NOTA_INTEGER;
-	} else if (_raw_type_compare(rawtype, "Float")) {
+	} else if (_raw_type_compare(rawtype, "Float", 5)) {
 		return NOTA_FLOAT;
 	} else {
 		return NOTA_NULL;
@@ -177,7 +177,7 @@ float nota_string_to_float(const char *string)
 
 void _fail_value(NotaValue *value)
 {
-	memcpy(value->String, "Corrupted type of null type given.", 34);
+	memcpy(value->String, "Corrupted type or null type given.", 34);
 	value->String[35] = '\0';
 
 	NOTA_INFO("Unknown type or corrupted value");

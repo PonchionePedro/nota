@@ -52,6 +52,7 @@ void nota_initialize(Nota_t *nota, const char *name)
 		memset(nota->_data[i].name, '\0', sizeof(NotaName));
 		memset(&nota->_data[i].type, -1, sizeof(NotaType));
 	}
+	memset(nota->hash_table, 0, sizeof(nota->hash_table));
 
 	nota->_data_count = 0;
 
@@ -295,4 +296,67 @@ NotaValue *nota_value(Nota_t *nota, const char *name)
 	}
 
 	return &nota->_data[index].value;
+}
+
+void nota_data_reprecentation(NotaData *data)
+{
+	NOTA_WARNING_NULL(data);
+
+	if (data == NULL) {
+		printf("(NotaData){}\n");
+		return;
+	}
+
+	switch (data->type) {
+
+	case NOTA_STRING:
+		printf("(NotaData){ name: %s, type: String, value: \"%s\" }\n", data->name, data->value.String);
+		return;
+
+	case NOTA_BOOL:
+		printf("(NotaData){ name: %s, type: Boolean, value: %s }\n", data->name,
+			data->value.Boolean ? "true" : "false");
+		return;
+
+	case NOTA_INTEGER:
+		printf("(NotaData){ name: %s, type: Integer, value: %d }\n", data->name, data->value.Integer);
+		return;
+
+	case NOTA_FLOAT:
+		printf("(NotaData){ name: %s, type: Float, value: %f }\n", data->name, data->value.Float);
+		return;
+
+	default:
+		printf("(NotaData){ name: %s, type: NULL, value: %s }\n", data->name, data->value.String);
+		return;
+	}
+}
+
+void nota_reprecentation(Nota_t *nota)
+{
+	NOTA_WARNING_NULL(nota);
+
+	if (nota == NULL) {
+		printf("(Nota_t){}\n");
+		return;
+	}
+
+	printf("(Nota_t) {\n	name       : \"%s\"\n	data_count : %zu\n	data       : {\n", nota->name,
+		nota->_data_count);
+
+	for (size_t i = 0; i < nota->_data_count; i++) {
+		printf("		");
+		nota_data_reprecentation(&nota->_data[i]);
+	}
+
+	printf("%s", "	}\n	hash       : { ");
+
+	for (size_t i = 0; i < NOTA_MAX_CENTENCES; i++) {
+
+		if (nota->hash_table[i].used) {
+			printf("%zu ", nota->hash_table[i].index);
+		}
+	}
+
+	printf("%s", "}\n}\n");
 }

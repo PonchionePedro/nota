@@ -89,4 +89,20 @@ void nota_add_float(Nota_t *nota, const char *name, float value);
  */
 NotaValue *nota_value(Nota_t *nota, const char *name);
 
+/**
+ * @brief Print in the stdout a NotaData reper.
+ *
+ * @param nota data NotaData pointer.
+ */
+void nota_data_reprecentation(NotaData *data);
+
+/**
+ * @brief Print in the stdout a Nota_t reper.
+ *
+ * @param nota Nota_t instance allocated for the user
+ *
+ * @note Exclude the flie field.
+ */
+void nota_reprecentation(Nota_t *nota);
+
 #endif /* NOTA */

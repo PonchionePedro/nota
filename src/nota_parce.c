@@ -79,7 +79,7 @@ bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek
 			}
 
 			memcpy(buffer->type, cursor, length);
-			buffer->type[length + 1] = '\0';
+			buffer->type[length] = '\0';
 
 			c += 2;
 			cursor = c;
@@ -103,7 +103,7 @@ bool nota_parce_centence(const char *centence, NotaRawData *buffer, size_t *seek
 			}
 
 			memcpy(buffer->value, cursor, length);
-			buffer->value[length + 1] = '\0';
+			buffer->value[length] = '\0';
 
 			length = 0;
 			read = false;
