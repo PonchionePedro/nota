@@ -57,6 +57,122 @@ int nota_string_to_integer(const char *string)
 	return value * sign;
 }
 
+float nota_string_to_float(const char *string)
+{
+	NOTA_WARNING_NULL(string);
+
+	if (string == NULL) {
+		return 0.0f;
+	}
+
+	// Up to 9 significant digits are read as an integer and scaled once at the end,
+	// later digits only move the decimal point.
+	unsigned int digits = 0;
+	int digitCount = 0;
+	int exponent = 0;
+	float sign = 1.0f;
+
+	if (string != NULL) {
+
+		if ((string[0] == '+') || (string[0] == '-')) {
+			if (string[0] == '-')
+				sign = -1.0f;
+			string++;
+		}
+
+		int i = 0;
+		for (; ((string[i] >= '0') && (string[i] <= '9')); i++) {
+
+			if (digitCount < 9) {
+
+				digits = digits * 10 + (unsigned int)(string[i] - '0');
+
+				if (digits > 0) {
+					digitCount++;
+				}
+
+			} else {
+				exponent++;
+			}
+		}
+
+		if (string[i] == '.') {
+
+			i++;
+
+			for (; ((string[i] >= '0') && (string[i] <= '9')); i++) {
+				if (digitCount < 9) {
+
+					digits = digits * 10 + (unsigned int)(string[i] - '0');
+
+					if (digits > 0) {
+						digitCount++;
+					}
+
+					exponent--;
+				}
+			}
+		}
+
+		if (((string[i] == 'e') || (string[i] == 'E')) && (i > 0)) {
+
+			int j = i + 1;
+			int exponentSign = 1;
+			int exponentValue = 0;
+
+			if ((string[j] == '+') || (string[j] == '-')) {
+
+				if (string[j] == '-') {
+					exponentSign = -1;
+				}
+
+				j++;
+			}
+
+			if ((string[j] >= '0') && (string[j] <= '9')) {
+
+				for (; ((string[j] >= '0') && (string[j] <= '9')); j++)
+
+					if (exponentValue < 1000) {
+						exponentValue = exponentValue * 10 + (string[j] - '0');
+					}
+
+				exponent += exponentSign * exponentValue;
+			}
+		}
+	}
+
+	float value = (float)digits;
+
+	if (value != 0.0f) {
+		// Scale in exact steps of 1e10, stopping once the value overflows or underflows.
+		while ((exponent > 10) && (value < 3.4e38f)) {
+			value *= 1e10f;
+			exponent -= 10;
+		}
+		while ((exponent < -10) && (value > 0.0f)) {
+			value /= 1e10f;
+			exponent += 10;
+		}
+
+		// Powers of ten up to 1e10 are exact in a float.
+		int powerCount = (exponent < 0) ? -exponent : exponent;
+		float power = 1.0f;
+		if (powerCount <= 10) {
+			for (int k = 0; k < powerCount; k++) {
+				power *= 10.0f;
+			}
+		}
+		if (exponent > 0) {
+			value *= power;
+		} else if (exponent < 0) {
+			value /= power;
+		}
+	}
+
+	return value * sign;
+}
+
 void _fail_value(NotaValue *value)
 {
 	memcpy(value->String, "Corrupted type of null type given.", 34);
