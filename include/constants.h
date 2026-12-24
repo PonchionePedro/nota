@@ -70,4 +70,11 @@
  */
 #define NOTA_MAX_PATH_LENGTH (NOTA_PATH_BUFFER_LENGTH - NOTA_MAX_ARCHIVE_NAME_LENGTH - NOTA_FORMAT_LIBNAME_LENGTH)
 
+/**
+ * @brief Size of the log buffer.
+ *
+ * @note Every type of log has its own buffer.
+ */
+#define NOTA_LOG_BUFFER_SIZE 255
+
 #endif /* NOTA_CONSTANT */
