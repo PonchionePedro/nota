@@ -298,6 +298,24 @@ NotaValue *nota_value(Nota_t *nota, const char *name)
 	return &nota->_data[index].value;
 }
 
+NotaType nota_type(Nota_t *nota, const char *name)
+{
+	NOTA_WARNING_NULL(nota);
+	NOTA_WARNING_NULL(name);
+
+	if (nota == NULL || name == NULL) {
+		return NOTA_NULL;
+	}
+
+	size_t index = 0;
+
+	if (!nota_hash_get(nota, name, &index)) {
+		return NOTA_NULL;
+	}
+
+	return nota->_data[index].type;
+}
+
 void nota_data_reprecentation(NotaData *data)
 {
 	NOTA_WARNING_NULL(data);

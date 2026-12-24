@@ -90,6 +90,17 @@ void nota_add_float(Nota_t *nota, const char *name, float value);
 NotaValue *nota_value(Nota_t *nota, const char *name);
 
 /**
+ * @brief Get The type corresponding to the name.
+ *
+ * @param nota Nota_t instance allocated for the user
+ * @param name Tag or name to find the data.
+ *
+ * @return The type of the centence: In case of
+ * failure return NOTA_NULL.
+ */
+NotaType nota_type(Nota_t *nota, const char *name);
+
+/**
  * @brief Print in the stdout a NotaData reper.
  *
  * @param nota data NotaData pointer.
