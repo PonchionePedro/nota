@@ -14,6 +14,7 @@
 #include "nota_data.c"
 #include "nota_format.c"
 #include "nota_hash.c"
+#include "nota_log.c"
 #include "nota_parce.c"
 #include "nota_raw_file.c"
 

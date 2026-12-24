@@ -6,7 +6,7 @@ This is a basic **Nota** file that holds the value `"Hello World!"` under the ke
 
 ```text
 ================================================================
-                    nota hello_world v 0.9.0
+                    nota hello_world v 1.0.0
 ================================================================
 
 * message (String)
@@ -31,15 +31,37 @@ clang -std=c99 main.c libs/nota/src/nota.c -Ilibs/nota/include -O2 -o app
 clang -std=c99 examples/bacic/load/main.c src/nota.c -Iinclude -O3 -o example_load   
 ```
 
-- Also you can disable logs whit the `-DNOTA_DISABLE_LOGS` flag.
+- You can disable logs whit the `nota_logs_off` function in the `nota_log.h` file.
 
-```sh
-clang -std=c99 examples/bacic/write/main.c src/nota.c -Iinclude -DNOTA_DISABLE_LOGS -O3 -o example_write
+```c
+#include <stdio.h>
+
+#include "nota.h"
+#include "nota_log.h"
+
+int main(void)
+{
+	const char *path = "examples/bacic";
+
+	Nota_t nota;
+
+	nota_logs_off(); // disable the logs.
+
+	nota_initialize(&nota, "hello_world");
+
+	nota_add_string(&nota, "message", "Hello World!");
+
+	nota_write(&nota, path);
+
+	nota_relese(&nota);
+
+	printf("Flie bulid see the results on `examples/bacic/hello_world.nota`\n");
+
+	return 0;
+}
 ```
 
-## Extra Details
-- For now, **Nota** is just a small project, so you can compile it from the source code as a library.
-- The documentation will grow soon, so feel free to leave comments! *(For now, you can rely on the code comments).*
+Also this heder file has many other founctions related to the log system like `nota_logs_on`, `nota_logs_last_warning` or `nota_logs_last_info`
 
 ## License
 Nota is licensed under the [MIT License](LICENSE).

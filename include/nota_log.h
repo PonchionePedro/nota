@@ -2,7 +2,6 @@
 #define NOTA_LOGS
 
 #include <stdbool.h>
-#include <stdio.h>
 
 typedef enum {
 	NOTA_LOG_INFO = 0,
