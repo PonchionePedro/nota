@@ -18,7 +18,15 @@
 #include "nota_parce.c"
 #include "nota_raw_file.c"
 
-void _nota_path(const char *path, const char *name, char *buffer)
+#if defined(_WIN32)
+	#define NOTA_PATH_SEPARATOR '\\'
+	#define NOTA_PATH_SEPARATOR_LENGTH 2
+#else
+	#define NOTA_PATH_SEPARATOR '/'
+	#define NOTA_PATH_SEPARATOR_LENGTH 1
+#endif
+
+void _nota_path(const char *path, const char *name, char *buffer, size_t buffer_length)
 {
 	NOTA_WARNING_NULL(path);
 	NOTA_WARNING_NULL(name);
@@ -29,12 +37,13 @@ void _nota_path(const char *path, const char *name, char *buffer)
 	}
 
 	size_t path_length = strnlen(path, NOTA_MAX_PATH_LENGTH);
-	size_t name_length = strnlen(name, NOTA_MAX_ARCHIVE_NAME_LENGTH);
 
 	if (path_length == 0) {
-		snprintf(buffer, name_length + NOTA_FORMAT_LIBNAME_LENGTH + 1, "%s.nota", name);
+		snprintf(buffer, buffer_length, "%s.nota", name);
+	} else if (path[path_length - 1] == '/' || path[path_length - 1] == '\\') {
+		snprintf(buffer, buffer_length, "%s%s.nota", path, name);
 	} else {
-		snprintf(buffer, path_length + name_length + NOTA_FORMAT_LIBNAME_LENGTH + 2, "%s/%s.nota", path, name);
+		snprintf(buffer, buffer_length, "%s%c%s.nota", path, NOTA_PATH_SEPARATOR, name);
 	}
 }
 
@@ -97,7 +106,7 @@ void nota_load(Nota_t *nota, const char *path)
 	}
 
 	char path_buffer[NOTA_PATH_BUFFER_LENGTH] = { 0 };
-	_nota_path(path, nota->name, path_buffer);
+	_nota_path(path, nota->name, path_buffer, NOTA_PATH_BUFFER_LENGTH);
 
 	size_t size = 0;
 	char *buffer = nota_raw_file_read_alloc((char *)path_buffer, &size);
@@ -123,7 +132,7 @@ void nota_write(Nota_t *nota, const char *path)
 	}
 
 	char path_buffer[NOTA_PATH_BUFFER_LENGTH] = { 0 };
-	_nota_path(path, nota->name, path_buffer);
+	_nota_path(path, nota->name, path_buffer, NOTA_PATH_BUFFER_LENGTH);
 
 	size_t size = 0;
 

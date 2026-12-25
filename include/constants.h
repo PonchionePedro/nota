@@ -4,7 +4,7 @@
 /**
  * @brief Current vertion of the nota librery.
  */
-#define NOTA_VERTION "1.0.0"
+#define NOTA_VERTION "1.0.1"
 #define NOTA_FORMAT_VERTION_LENGTH 6
 
 /**
